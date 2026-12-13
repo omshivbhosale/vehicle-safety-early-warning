@@ -30,3 +30,6 @@ eval/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Tableau CSVs (python -m reports.tableau_export)
+tableau/

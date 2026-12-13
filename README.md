@@ -1,6 +1,10 @@
 # Vehicle Safety Early-Warning
 
+[![CI](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/ci.yml)
+
 **Spotting vehicle safety defects in NHTSA complaint data months before a recall.**
+
+**Live demo: [nhtsa-recall-early-warning.streamlit.app](https://nhtsa-recall-early-warning.streamlit.app)** (this month's alerts, vehicle histories, backtest results, and the tool-using agent)
 
 Every year owners file tens of thousands of safety complaints with the U.S. National Highway Traffic Safety Administration (NHTSA). Recalls often come months after the complaints start piling up. This project reads 1.6 million complaints, 13,800 vehicle recall campaigns and 5,400 defect investigations, and each month flags the vehicle model and component combinations most likely to be recalled in the next 6 months.
 

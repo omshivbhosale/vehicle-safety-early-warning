@@ -210,10 +210,10 @@ def page_results() -> None:
     )
     percent = ["Precision@50", "Recalls caught", "New problems caught"]
     months = ["Median lead (months)", "New-problem lead (months)"]
+    # PR-AUC has no single score for the two-list methods; show a dash, not "None".
+    pretty["PR-AUC"] = pretty["PR-AUC"].map(lambda v: "-" if pd.isna(v) else f"{v:.3f}")
     st.dataframe(
-        pretty.style.format("{:.1%}", subset=percent)
-        .format("{:.1f}", subset=months)
-        .format("{:.3f}", subset=["PR-AUC"], na_rep="-"),
+        pretty.style.format("{:.1%}", subset=percent).format("{:.1f}", subset=months),
         width="stretch",
     )
 

@@ -20,9 +20,10 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-RESULTS = ROOT / "data" / "results"
-PANEL = ROOT / "data" / "processed" / "recall_panel.parquet"
-CLASSIFIER = ROOT / "data" / "distilbert_multilabel" / "best"
+from pipelines import paths
+
+RESULTS = paths.RESULTS
+PANEL = paths.PANEL
 KEY = ["MAKE", "MODEL", "COMP"]
 
 st.set_page_config(page_title="Vehicle Safety Early-Warning", layout="wide")
@@ -41,11 +42,7 @@ def load_panel() -> pd.DataFrame:
 
 
 def latest_early_warning_results() -> tuple[str, dict] | tuple[None, None]:
-    for name in [
-        "early_warning_recall_inv.json",
-        "early_warning_recall_twolist.json",
-        "early_warning_recall.json",
-    ]:
+    for name in ["early_warning_recall_final.json", "early_warning_recall.json"]:
         result = read_json(name)
         if result:
             return name, result
@@ -67,25 +64,50 @@ def page_alerts() -> None:
         "Each month the system flags the vehicle model/component series most likely "
         "to get a recall in the next 6 months. List A covers series with a recent "
         "recall (follow-up risk); list B covers series with no recall in 2 years "
-        "(possible new problems)."
+        "(possible new problems). Risk is the model's score; past recalls count since "
+        "2010; open probes are NHTSA defect investigations open now. Alerts are risk "
+        "signals for review, not confirmed defects."
     )
 
-    left, right = st.columns(2)
-    shown = ["RANK", "MAKE", "MODEL", "COMP", "SCORE", "c3", "crash3", "inv_open"]
+    shown = [
+        "RANK",
+        "MAKE",
+        "MODEL",
+        "COMP",
+        "SCORE",
+        "c3",
+        "crash3",
+        "prior_recalls",
+        "inv_open",
+    ]
     shown = [c for c in shown if c in alerts.columns]
     names = {
+        "RANK": "rank",
+        "MAKE": "make",
+        "MODEL": "model",
+        "COMP": "component",
+        "SCORE": "risk",
         "c3": "complaints (3 mo)",
         "crash3": "crashes (3 mo)",
-        "inv_open": "open investigations",
+        "prior_recalls": "past recalls",
+        "inv_open": "open probes",
     }
-    for column, (code, title) in zip(
-        (left, right),
-        (("B", "List B: possible new problems"), ("A", "List A: follow-up risk")),
+    counts = [
+        names[c] for c in shown if c in ("c3", "crash3", "prior_recalls", "inv_open")
+    ]
+    for code, title in (
+        ("B", "List B: possible new problems (no recall in the last 2 years)"),
+        ("A", "List A: follow-up risk (recalled in the last 2 years)"),
     ):
-        with column:
-            st.subheader(title)
-            table = alerts[alerts["LIST"] == code][shown].rename(columns=names)
-            st.dataframe(table, hide_index=True, width="stretch")
+        st.subheader(title)
+        table = alerts[alerts["LIST"] == code][shown].rename(columns=names)
+        table[counts] = table[counts].fillna(0).astype(int)
+        st.dataframe(
+            table.style.format({"risk": "{:.2f}"}),
+            hide_index=True,
+            width="stretch",
+            height=35 * 11 + 3,
+        )
 
     st.subheader("Recent complaints for an alerted vehicle")
     labels = alerts.apply(
@@ -104,6 +126,13 @@ def page_alerts() -> None:
         st.markdown(f"**Filed {t.FILED[:10]}**: {t.CDESCR[:600]}")
 
 
+def _pick(options: list, param: str, default: str | None = None) -> int:
+    """Index of the option named in the page link (?make=...), else of default, else 0."""
+    wanted = st.query_params.get(param, default)
+    wanted = wanted.upper() if wanted else None
+    return options.index(wanted) if wanted in options else 0
+
+
 def page_history() -> None:
     st.header("Complaint history by vehicle")
     if not PANEL.exists():
@@ -111,15 +140,13 @@ def page_history() -> None:
         return
     panel = load_panel()
     makes = sorted(panel["MAKE"].unique())
-    make = st.selectbox(
-        "Make", makes, index=makes.index("FORD") if "FORD" in makes else 0
-    )
+    make = st.selectbox("Make", makes, index=_pick(makes, "make", "FORD"))
     models = sorted(panel.loc[panel["MAKE"] == make, "MODEL"].unique())
-    model = st.selectbox("Model", models)
+    model = st.selectbox("Model", models, index=_pick(models, "model"))
     comps = sorted(
         panel.loc[(panel["MAKE"] == make) & (panel["MODEL"] == model), "COMP"].unique()
     )
-    comp = st.selectbox("Component", comps)
+    comp = st.selectbox("Component", comps, index=_pick(comps, "comp"))
     series = panel[
         (panel["MAKE"] == make) & (panel["MODEL"] == model) & (panel["COMP"] == comp)
     ]
@@ -151,15 +178,17 @@ def page_history() -> None:
 
 def page_results() -> None:
     st.header("How well does it work? (backtests 2019 to 2025)")
-    name, result = latest_early_warning_results()
+    _, result = latest_early_warning_results()
     if not result:
         st.warning("No results yet. Run: python -m models.early_warning.run_recall")
         return
     st.caption(
-        f"From {name}. Each year the models are trained only on earlier data, then "
-        "used month by month with 50 alerts per month."
+        "Each year the models are trained only on earlier data, then issue 50 alerts a "
+        "month through that year. A recall counts as caught if its vehicle and component "
+        f"were alerted in the 6 months before it. Base rate (random alerts): "
+        f"{result['panel']['positive_rate']:.1%}."
     )
-    summary = pd.DataFrame(result["summary"]).T
+    summary = pd.DataFrame(result["summary"]).T.apply(pd.to_numeric, errors="coerce")
     labels = {
         "model": "One model, all features",
         "model_complaints_only": "One model, no recall history",
@@ -179,7 +208,14 @@ def page_results() -> None:
             "new_median_lead_months": "New-problem lead (months)",
         }
     )
-    st.dataframe(pretty.style.format("{:.3f}"), width="stretch")
+    percent = ["Precision@50", "Recalls caught", "New problems caught"]
+    months = ["Median lead (months)", "New-problem lead (months)"]
+    st.dataframe(
+        pretty.style.format("{:.1%}", subset=percent)
+        .format("{:.1f}", subset=months)
+        .format("{:.3f}", subset=["PR-AUC"], na_rep="-"),
+        width="stretch",
+    )
 
     per_year = pd.DataFrame(result["per_year"])
     cols = [
@@ -194,42 +230,73 @@ def page_results() -> None:
     long = per_year.melt(
         id_vars="year", value_vars=cols, var_name="method", value_name="precision"
     )
-    long["method"] = long["method"].str.replace("_precision_at_k", "")
+    long["method"] = long["method"].str.replace("_precision_at_k", "").map(labels)
     chart = (
         alt.Chart(long)
         .mark_line(point=True)
         .encode(
-            x="year:O", y=alt.Y("precision:Q", title="Precision@50"), color="method:N"
+            x=alt.X("year:O", axis=alt.Axis(labelAngle=0)),
+            y=alt.Y(
+                "precision:Q",
+                title="Precision of the 50 alerts",
+                axis=alt.Axis(format="%"),
+            ),
+            color=alt.Color("method:N", legend=alt.Legend(orient="bottom", title=None)),
         )
     )
     st.altair_chart(chart.properties(height=300), width="stretch")
 
-    st.subheader("Recalls the system flagged early (new problems)")
-    examples = pd.DataFrame(
-        result.get("new_problem_examples") or result.get("examples") or []
+    st.subheader("Case study: Hyundai Ioniq 5 loss of drive power")
+    st.markdown(
+        "Using complaints alone, the new-problem model ranked the Ioniq 5 electrical system "
+        "**#5 of 1,196** quiet vehicles in **March 2023**: 3 months before NHTSA opened its "
+        "investigation (PE23011, June 2023) and 12 months before the recall (24V-204, "
+        "March 2024). Owners were already describing the defect: a bang from the rear, "
+        "sudden loss of power, and a low-battery warning with the main battery full. "
+        "See the chart on the Vehicle history page (HYUNDAI, IONIQ 5, ELECTRICAL SYSTEM)."
     )
-    st.dataframe(examples, hide_index=True, width="stretch")
+    with st.expander("Other new-problem recalls flagged in the backtest"):
+        st.caption(
+            "Matched by make, model and component only: some alerts were about a "
+            "different problem than the recall, so treat this list as an upper bound."
+        )
+        examples = pd.DataFrame(
+            result.get("new_problem_examples") or result.get("examples") or []
+        )
+        st.dataframe(examples, hide_index=True, width="stretch")
 
     st.subheader("Complaint classifier")
     rows = []
     for label, file in [
         ("TF-IDF + logistic regression", "classifier_baseline_full.json"),
-        ("DistilBERT (300k)", "classifier_distilbert_300k.json"),
-        ("DistilBERT (full)", "classifier_distilbert_full.json"),
+        (
+            "DistilBERT, 270k sample (cutoff not tuned)",
+            "classifier_distilbert_300k.json",
+        ),
+        ("DistilBERT, 1.13M complaints (final)", "classifier_distilbert_full.json"),
     ]:
         r = read_json(file)
         if r:
-            scores = r.get("tuned", r)
+            scores = r.get("tuned") or r
             rows.append(
                 {
                     "model": label,
-                    **{k: scores[k] for k in ("micro_f1", "macro_f1", "top1", "top3")},
+                    "micro-F1": scores["micro_f1"],
+                    "macro-F1": scores["macro_f1"],
+                    "right label first": scores["top1"],
+                    "right label in top 3": scores["top3"],
                 }
             )
     if rows:
+        table = pd.DataFrame(rows).set_index("model")
         st.dataframe(
-            pd.DataFrame(rows).set_index("model").style.format("{:.3f}"),
+            table.style.format("{:.3f}", subset=["micro-F1", "macro-F1"]).format(
+                "{:.1%}", subset=["right label first", "right label in top 3"]
+            ),
             width="stretch",
+        )
+        st.caption(
+            "Tested on the 314,520 complaints filed after 10 Nov 2021, which the models never saw."
         )
 
 
@@ -238,17 +305,18 @@ def load_classifier():
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(CLASSIFIER)
-    model = AutoModelForSequenceClassification.from_pretrained(CLASSIFIER)
+    tokenizer = AutoTokenizer.from_pretrained(paths.CLASSIFIER)
+    model = AutoModelForSequenceClassification.from_pretrained(paths.CLASSIFIER)
     model.eval()
     return tokenizer, model, torch
 
 
 def page_classifier() -> None:
     st.header("Which component is this complaint about?")
-    if not CLASSIFIER.exists():
-        st.warning(
-            "No classifier yet. Run: python -m models.classifier.run distilbert ..."
+    if not paths.classifier_available():
+        st.info(
+            "The DistilBERT classifier (257 MB) runs in the local version of this app. "
+            "Its test results are on the Model results page; the code is in models/classifier/."
         )
         return
     text = st.text_area(
@@ -363,5 +431,14 @@ PAGES = {
 
 st.sidebar.title("Vehicle Safety Early-Warning")
 st.sidebar.caption("NHTSA complaints, recalls and investigations")
-page = st.sidebar.radio("Page", list(PAGES))
+LINK_NAMES = {"alerts": 0, "history": 1, "results": 2, "classifier": 3, "agent": 4}
+page = st.sidebar.radio(
+    "Page", list(PAGES), index=LINK_NAMES.get(st.query_params.get("page", ""), 0)
+)
+if paths.IS_DEMO:
+    st.sidebar.caption(
+        "Hosted demo: complaint search covers the last 12 months, and the DistilBERT "
+        "classifier runs in the local version. Code and full results: "
+        "[GitHub](https://github.com/omshivbhosale/vehicle-safety-early-warning)."
+    )
 PAGES[page]()

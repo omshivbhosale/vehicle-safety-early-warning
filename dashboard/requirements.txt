@@ -1,0 +1,10 @@
+# Dependencies for the hosted dashboard (Streamlit Community Cloud).
+# The DistilBERT classifier is left out to keep the app small; it runs in the
+# local version (see the requirements.txt in the project root).
+streamlit
+pandas
+pyarrow
+duckdb
+altair
+numpy
+requests

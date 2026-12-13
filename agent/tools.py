@@ -7,14 +7,13 @@ from pathlib import Path
 
 import duckdb
 
+from pipelines import paths
 from pipelines.normalize import normalize_make
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-COMPLAINTS_PATH = PROJECT_ROOT / "data/processed/complaints_clean.parquet"
-MULTILABEL_DIR = PROJECT_ROOT / "data/distilbert_multilabel/best"
-RESULTS_DIR = PROJECT_ROOT / "data/results"
-ALERTS_PATH = RESULTS_DIR / "current_alerts.json"
-PANEL_PATH = PROJECT_ROOT / "data/processed/recall_panel.parquet"
+COMPLAINTS_PATH = paths.COMPLAINTS
+RESULTS_DIR = paths.RESULTS
+ALERTS_PATH = paths.ALERTS
+PANEL_PATH = paths.PANEL
 
 TOOL_SCHEMAS = [
     {
@@ -196,18 +195,18 @@ def predict_component(text: str) -> dict:
     The model is multi-label (one complaint can name several components): every label
     whose probability passes the cutoff tuned on validation data is predicted.
     """
+    if not paths.classifier_available():
+        raise RuntimeError(
+            "The complaint classifier is not available in this deployment "
+            "(it runs in the local version). Run: python -m models.classifier.run distilbert --tag full"
+        )
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     if not _model_cache:
-        if not MULTILABEL_DIR.exists():
-            raise RuntimeError(
-                f"No trained model in {MULTILABEL_DIR}. "
-                "Run: python -m models.classifier.run distilbert --tag full"
-            )
-        model = AutoModelForSequenceClassification.from_pretrained(MULTILABEL_DIR)
+        model = AutoModelForSequenceClassification.from_pretrained(paths.CLASSIFIER)
         model.eval()
-        _model_cache["tokenizer"] = AutoTokenizer.from_pretrained(MULTILABEL_DIR)
+        _model_cache["tokenizer"] = AutoTokenizer.from_pretrained(paths.CLASSIFIER)
         _model_cache["model"] = model
         _model_cache["labels"] = [
             model.config.id2label[i] for i in range(model.config.num_labels)

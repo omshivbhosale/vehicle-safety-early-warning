@@ -166,9 +166,9 @@ def build(
 
 def model_classes() -> list[str]:
     """Labels the multi-label classifier knows (so classify questions are answerable)."""
-    from agent.tools import MULTILABEL_DIR
+    from pipelines.paths import CLASSIFIER
 
-    config = json.loads((MULTILABEL_DIR / "config.json").read_text())
+    config = json.loads((Path(CLASSIFIER) / "config.json").read_text())
     return [config["id2label"][str(i)] for i in range(len(config["id2label"]))]
 
 

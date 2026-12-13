@@ -9,7 +9,9 @@ It has four parts:
 1. **Complaint classifier:** fine-tuned DistilBERT that reads a complaint and names the vehicle component(s) involved.
 2. **Recall early-warning model:** a monthly LightGBM risk score for 5,522 make / model / component series, with two alert lists.
 3. **Agent and API:** a tool-using LLM agent that answers questions like *"What are this month's top new-problem alerts for Honda?"* from the data and models.
-4. **Dashboard:** a Streamlit app with this month's alerts, complaint history per vehicle, model results, and a live classifier.
+4. **Dashboard:** a Streamlit app with this month's alerts, complaint history per vehicle, model results, a live classifier, and the agent with its tool calls shown.
+
+![This month's alerts in the dashboard](docs/dashboard_alerts.png)
 
 ```bash
 docker compose up --build    # API on :8000, dashboard on :8501
@@ -72,7 +74,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | TF-IDF + logistic regression | 1.13M | 0.695 | 0.676 | 78.6% | 95.2% |
 | DistilBERT (sample, cutoff not tuned) | 270k | 0.720 | 0.699 | 81.8% | 96.3% |
-| **DistilBERT** | **1.13M** | **0.728** | **0.699** | **81.8%** | **96.6%** |
+| **DistilBERT** | **1.13M** | **0.728** | **0.698** | **81.8%** | **96.6%** |
 
 Notes:
 - The prediction cutoff was tuned on a validation set (the newest 10% of the training period), never on the test set. Tuning added 4 points of F1 to the baseline.
@@ -145,10 +147,16 @@ The evaluation found three real bugs, all fixed: the agent counted "the last 3 m
 
 `streamlit run dashboard/app.py`:
 - **This month's alerts:** both lists, with recent complaint texts for any alerted vehicle.
-- **Vehicle history:** monthly complaints for any make / model / component, with recalls and investigations marked.
-- **Ask the agent:** ask a question and see the answer with every tool call (5 questions per session).
-- **Model results:** backtest table, precision by year, flagged-early examples, classifier comparison.
+- **Vehicle history:** monthly complaints for any make / model / component, with recalls and investigations marked. Pages can be linked directly, for example `?page=history&make=HYUNDAI&model=IONIQ 5&comp=ELECTRICAL SYSTEM`.
+- **Model results:** backtest table, precision by year, the Ioniq 5 case study, classifier comparison.
 - **Complaint classifier:** paste a complaint, get components with probabilities.
+- **Ask the agent:** ask a question and see the answer with every tool call (5 questions per session).
+
+![Ioniq 5 electrical complaints, with the investigation (orange) and recalls (red)](docs/dashboard_history_ioniq5.png)
+
+![Backtest results page](docs/dashboard_results.png)
+
+The hosted version reads a small `demo_data/` folder (built with `python -m pipelines.demo`): exact complaint counts, complaint text from the last 12 months, and every result file. The 257 MB DistilBERT model runs in the local version only.
 
 ---
 
@@ -175,7 +183,7 @@ python -m reports.case_study                              # Ioniq 5 case study c
 python -m evals.build_questions && python -m evals.run_eval   # agent evaluation (needs GROQ_API_KEY in .env)
 streamlit run dashboard/app.py
 uvicorn api.main:app --reload
-pytest -q                                                 # 69 tests
+pytest -q                                                 # 70 tests
 ```
 
 Notebooks: `notebooks/01_data_exploration.ipynb` (what the data looks like and the problems that shaped the models) and `notebooks/02_results.ipynb` (every result in this README, with charts).
@@ -199,7 +207,7 @@ evals/                agent evaluation: 50 questions, answers and scoring
 reports/              case study (Ioniq 5)
 notebooks/            data exploration and results, with charts
 docs/                 images for this README
-tests/                69 tests (pytest), run in GitHub Actions with ruff
+tests/                70 tests (pytest), run in GitHub Actions with ruff
 ```
 
 ## Limitations

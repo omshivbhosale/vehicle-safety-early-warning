@@ -1,0 +1,135 @@
+{
+  "micro_f1": 0.7204630179571102,
+  "macro_f1": 0.686558433754993,
+  "top1": 0.8176681928017296,
+  "top3": 0.9659894442324812,
+  "threshold": 0.4,
+  "tuned": {
+    "micro_f1": 0.727669732686308,
+    "macro_f1": 0.6984694763403003,
+    "top1": 0.8176681928017296,
+    "top3": 0.9659894442324812
+  },
+  "device": "mps",
+  "classes": [
+    "AIR BAGS",
+    "ELECTRICAL SYSTEM",
+    "ENGINE",
+    "EXTERIOR LIGHTING",
+    "FUEL SYSTEM",
+    "OTHER",
+    "POWER TRAIN",
+    "SEAT BELTS",
+    "SEATS",
+    "SERVICE BRAKES",
+    "STEERING",
+    "STRUCTURE",
+    "SUSPENSION",
+    "TIRES",
+    "VEHICLE SPEED CONTROL",
+    "VISIBILITY"
+  ],
+  "train_rows": 1132101,
+  "val_rows": 125789,
+  "test_rows": 314520,
+  "epochs_run": 0.9044913649340004,
+  "best_checkpoint": "data/distilbert_multilabel/checkpoint-26000",
+  "component_rows": 2276597,
+  "complaints": 1572410,
+  "multi_label_share": 0.2121,
+  "test_cutoff": "2021-11-10",
+  "minutes": 373.1,
+  "settings": {
+    "model": "distilbert",
+    "sample": null,
+    "epochs": 1,
+    "max_length": 256,
+    "top_n": 15,
+    "keep_unknown": false,
+    "tag": "full",
+    "val_size": 30000,
+    "eval_every": 5000
+  },
+  "per_label": [
+    {
+      "label": "VISIBILITY",
+      "f1": 0.175,
+      "support": 3643
+    },
+    {
+      "label": "VEHICLE SPEED CONTROL",
+      "f1": 0.412,
+      "support": 12677
+    },
+    {
+      "label": "OTHER",
+      "f1": 0.481,
+      "support": 50094
+    },
+    {
+      "label": "ELECTRICAL SYSTEM",
+      "f1": 0.674,
+      "support": 63284
+    },
+    {
+      "label": "FUEL SYSTEM",
+      "f1": 0.687,
+      "support": 28539
+    },
+    {
+      "label": "STRUCTURE",
+      "f1": 0.742,
+      "support": 17445
+    },
+    {
+      "label": "SUSPENSION",
+      "f1": 0.743,
+      "support": 11268
+    },
+    {
+      "label": "POWER TRAIN",
+      "f1": 0.754,
+      "support": 51686
+    },
+    {
+      "label": "SEATS",
+      "f1": 0.761,
+      "support": 4420
+    },
+    {
+      "label": "SERVICE BRAKES",
+      "f1": 0.784,
+      "support": 34508
+    },
+    {
+      "label": "TIRES",
+      "f1": 0.792,
+      "support": 2805
+    },
+    {
+      "label": "EXTERIOR LIGHTING",
+      "f1": 0.815,
+      "support": 9810
+    },
+    {
+      "label": "ENGINE",
+      "f1": 0.831,
+      "support": 85075
+    },
+    {
+      "label": "AIR BAGS",
+      "f1": 0.834,
+      "support": 17370
+    },
+    {
+      "label": "SEAT BELTS",
+      "f1": 0.841,
+      "support": 5200
+    },
+    {
+      "label": "STEERING",
+      "f1": 0.849,
+      "support": 29415
+    }
+  ]
+}

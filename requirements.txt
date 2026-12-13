@@ -1,0 +1,16 @@
+pandas
+requests
+duckdb
+pytest
+ruff
+pyarrow
+scikit-learn
+lightgbm
+torch
+transformers
+accelerate
+fastapi
+uvicorn
+httpx
+streamlit
+matplotlib

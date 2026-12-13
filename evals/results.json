@@ -1,0 +1,918 @@
+[
+  {
+    "id": 1,
+    "type": "count",
+    "question": "How many ENGINE complaints are there for FORD?",
+    "expected": 30192,
+    "answer": "There are **30,192** ENGINE‑related complaints for **Ford**.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "ENGINE",
+          "make": "FORD"
+        },
+        "{\"count\": 30192}"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "type": "count",
+    "question": "How many AIR BAGS complaints are there for CHEVROLET?",
+    "expected": 15961,
+    "answer": "There are **15,961** air‑bag complaints for Chevrolet. (Count from the `count_complaints` query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "AIR BAGS",
+          "make": "CHEVROLET"
+        },
+        "{\"count\": 15961}"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "type": "count",
+    "question": "How many STEERING complaints are there for DODGE?",
+    "expected": 10581,
+    "answer": "There are **10,581** steering‑related complaints for Dodge. (Count from `count_complaints`).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "STEERING",
+          "make": "Dodge"
+        },
+        "{\"count\": 10581}"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "type": "count",
+    "question": "How many SERVICE BRAKES complaints are there for TOYOTA?",
+    "expected": 8060,
+    "answer": "There are **8,060** service‑brake complaints for Toyota.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "SERVICE BRAKES",
+          "make": "TOYOTA"
+        },
+        "{\"count\": 8060}"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "type": "count",
+    "question": "How many AIR BAGS complaints are there for HONDA?",
+    "expected": 12900,
+    "answer": "There are **12,900** air‑bag complaints for Honda. (Count from the `count_complaints` tool.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "AIR BAGS",
+          "make": "HONDA"
+        },
+        "{\"count\": 12900}"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "type": "count",
+    "question": "How many STEERING complaints are there for JEEP?",
+    "expected": 7565,
+    "answer": "There are **7,565** steering‑related complaints for Jeep. (Count from `count_complaints`.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "STEERING",
+          "make": "JEEP"
+        },
+        "{\"count\": 7565}"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "type": "count",
+    "question": "How many ENGINE complaints are there for NISSAN?",
+    "expected": 7505,
+    "answer": "There are **7,505** ENGINE complaints for NISSAN.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "ENGINE",
+          "make": "NISSAN"
+        },
+        "{\"count\": 7505}"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "type": "count",
+    "question": "How many ENGINE complaints are there for HYUNDAI?",
+    "expected": 15071,
+    "answer": "There are **15,071** ENGINE complaints for HYUNDAI.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "ENGINE",
+          "make": "HYUNDAI"
+        },
+        "{\"count\": 15071}"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "type": "count",
+    "question": "How many AIR BAGS complaints are there for KIA?",
+    "expected": 3487,
+    "answer": "There are **3,487** air‑bag complaints for Kia. (Count from the `count_complaints` tool.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "AIR BAGS",
+          "make": "KIA"
+        },
+        "{\"count\": 3487}"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "type": "count",
+    "question": "How many SERVICE BRAKES complaints are there for GMC?",
+    "expected": 3512,
+    "answer": "There are **3,512** SERVICE BRAKES complaints for GMC.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "SERVICE BRAKES",
+          "make": "GMC"
+        },
+        "{\"count\": 3512}"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "type": "alert_list",
+    "question": "This month, is the FORD F-150 POWER TRAIN alert in list A or list B?",
+    "expected": "A",
+    "answer": "The FORD F‑150 POWER TRAIN alert appears in **list A** for this month. (Alert list A = follow‑up risk.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "type": "alert_list",
+    "question": "This month, is the FORD EXPLORER POWER TRAIN alert in list A or list B?",
+    "expected": "A",
+    "answer": "The Ford Explorer power‑train alert appears in **list A** for this month (rank 2, risk score 0.5528). This is a risk signal, not a confirmed defect.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "type": "alert_list",
+    "question": "This month, is the FORD EXPLORER ENGINE alert in list A or list B?",
+    "expected": "A",
+    "answer": "The FORD EXPLORER ENGINE alert appears in **list A** for this month (rank 3, component ENGINE). This is a risk signal, not a confirmed defect.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "type": "alert_list",
+    "question": "This month, is the FORD F-150 ELECTRICAL SYSTEM alert in list A or list B?",
+    "expected": "A",
+    "answer": "The FORD F‑150 **ELECTRICAL SYSTEM** alert appears in **list A** for this month. (Alert data: list A, rank 4, risk score 0.4818.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "type": "alert_list",
+    "question": "This month, is the FORD MAVERICK ELECTRICAL SYSTEM alert in list A or list B?",
+    "expected": "A",
+    "answer": "The FORD MAVERICK ELECTRICAL SYSTEM alert appears in **list A** for this month. (Alert rank 5, risk score 0.4626.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "type": "alert_list",
+    "question": "This month, is the FORD FUSION ENGINE alert in list A or list B?",
+    "expected": "B",
+    "answer": "The Ford Fusion Engine alert appears in **list B** for this month. (Alert list B = possible new problems, not a confirmed defect.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "type": "alert_list",
+    "question": "This month, is the HONDA ACCORD ENGINE alert in list A or list B?",
+    "expected": "B",
+    "answer": "The Honda Accord engine alert appears in **list B** for this month (December 2026). This is a risk signal (possible new problem), not a confirmed defect.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "HONDA"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 2, \"make\": \"HONDA\", \"model\": \"ACCORD\", \"component\": \"ENGINE\", \"risk_score\": 0.2059, \"complaints_last_3_months\": 34.0, \"recalls_since_2010\": 1.0, \"open_investigations\": 1.0}, {\"list\": \"B\", \"rank\": 6, \"make\": \"HONDA\", \"model\": \"CR-V\", \"component\": "
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "type": "alert_list",
+    "question": "This month, is the TESLA MODEL Y FORWARD COLLISION AVOIDANCE alert in list A or list B?",
+    "expected": "B",
+    "answer": "The TESLA MODEL Y **FORWARD COLLISION AVOIDANCE** alert appears in **list B** for this month. (Alert data used: list B, rank 3, risk score 0.2022.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "limit": 20,
+          "make": "Tesla"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 3, \"make\": \"TESLA\", \"model\": \"MODEL Y\", \"component\": \"FORWARD COLLISION AVOIDANCE\", \"risk_score\": 0.2022, \"complaints_last_3_months\": 107.0, \"recalls_since_2010\": 6.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 19, \"make\": \"TESLA\", \"model"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "type": "alert_list",
+    "question": "This month, is the FORD EDGE POWER TRAIN alert in list A or list B?",
+    "expected": "B",
+    "answer": "The FORD EDGE POWER TRAIN alert appears in **list B** for this month (rank 4, risk score 0.2005). This is a risk signal, not a confirmed defect.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "Ford"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 1, \"make\": \"FORD\", \"model\": \"FUSION\", \"component\": \"ENGINE\", \"risk_score\": 0.219, \"complaints_last_3_months\": 25.0, \"recalls_since_2010\": 2.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 4, \"make\": \"FORD\", \"model\": \"EDGE\", \"component\": \"PO"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "type": "alert_list",
+    "question": "This month, is the HYUNDAI SANTA FE HYBRID POWER TRAIN alert in list A or list B?",
+    "expected": "B",
+    "answer": "The HYUNDAI SANTA FE HYBRID POWER TRAIN alert appears in **list B** for this month (it is a possible new problem, not a follow‑up risk).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "HYUNDAI"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [{\"list\": \"B\", \"rank\": 5, \"make\": \"HYUNDAI\", \"model\": \"SANTA FE HYBRID\", \"component\": \"POWER TRAIN\", \"risk_score\": 0.188, \"complaints_last_3_months\": 13.0, \"recalls_since_2010\": 0.0, \"open_investigations\": 0.0}, {\"list\": \"B\", \"rank\": 7, \"make\": \"HYUNDAI\", \"model\": \"ELA"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "type": "history",
+    "question": "How many recalls since 2010 does the FORD F-150 POWER TRAIN have?",
+    "expected": 27,
+    "answer": "The data show **27 recalls since 2010** for the **Ford F‑150 Power Train**. (Recall count from the vehicle_risk_history query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Power Train",
+          "make": "Ford",
+          "model": "F-150"
+        },
+        "{\"make\": \"FORD\", \"model\": \"F-150\", \"components\": [{\"component\": \"POWER TRAIN\", \"complaints_last_3_months\": 267, \"complaints_last_12_months\": 1852, \"recalls_since_2010\": 27, \"last_recall_month\": \"2026-09\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "type": "history",
+    "question": "How many recalls since 2010 does the FORD FUSION ENGINE have?",
+    "expected": 2,
+    "answer": "The data shows **2 recalls since 2010** for the **Ford Fusion engine**. (Recall count from the vehicle_risk_history query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Engine",
+          "make": "Ford",
+          "model": "Fusion"
+        },
+        "{\"make\": \"FORD\", \"model\": \"FUSION\", \"components\": [{\"component\": \"ENGINE\", \"complaints_last_3_months\": 25, \"complaints_last_12_months\": 184, \"recalls_since_2010\": 2, \"last_recall_month\": \"2017-03\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "type": "history",
+    "question": "How many recalls since 2010 does the FORD EXPLORER POWER TRAIN have?",
+    "expected": 13,
+    "answer": "The data shows **13 recalls since 2010** for the **Ford Explorer Power Train**. (Recall count from the vehicle_risk_history query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Power Train",
+          "make": "Ford",
+          "model": "Explorer"
+        },
+        "{\"make\": \"FORD\", \"model\": \"EXPLORER\", \"components\": [{\"component\": \"POWER TRAIN\", \"complaints_last_3_months\": 44, \"complaints_last_12_months\": 223, \"recalls_since_2010\": 13, \"last_recall_month\": \"2026-06\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "type": "history",
+    "question": "How many recalls since 2010 does the HONDA ACCORD ENGINE have?",
+    "expected": 1,
+    "answer": "The data shows **1 recall since 2010** for the **Honda Accord – Engine** component. (Recall count from the vehicle_risk_history query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Engine",
+          "make": "HONDA",
+          "model": "ACCORD"
+        },
+        "{\"make\": \"HONDA\", \"model\": \"ACCORD\", \"components\": [{\"component\": \"ENGINE\", \"complaints_last_3_months\": 34, \"complaints_last_12_months\": 404, \"recalls_since_2010\": 1, \"last_recall_month\": \"2015-03\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "type": "history",
+    "question": "How many recalls since 2010 does the FORD EXPLORER ENGINE have?",
+    "expected": 15,
+    "answer": "The data shows **15 recalls since 2010** for the **Ford Explorer – Engine** component. (Recall count from the vehicle_risk_history query.)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Engine",
+          "make": "Ford",
+          "model": "Explorer"
+        },
+        "{\"make\": \"FORD\", \"model\": \"EXPLORER\", \"components\": [{\"component\": \"ENGINE\", \"complaints_last_3_months\": 35, \"complaints_last_12_months\": 134, \"recalls_since_2010\": 15, \"last_recall_month\": \"2026-11\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "type": "history",
+    "question": "How many complaints were filed in the last 3 months for the TESLA MODEL Y FORWARD COLLISION AVOIDANCE?",
+    "expected": 107,
+    "answer": "There have been **107 complaints** filed in the last 3 months for the **Tesla Model Y – Forward Collision Avoidance** component. (Data from vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Forward Collision Avoidance",
+          "make": "Tesla",
+          "model": "Model Y"
+        },
+        "{\"make\": \"TESLA\", \"model\": \"MODEL Y\", \"components\": [{\"component\": \"FORWARD COLLISION AVOIDANCE\", \"complaints_last_3_months\": 107, \"complaints_last_12_months\": 377, \"recalls_since_2010\": 6, \"last_recall_month\": \"2024-02\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "type": "history",
+    "question": "How many complaints were filed in the last 3 months for the FORD F-150 ELECTRICAL SYSTEM?",
+    "expected": 58,
+    "answer": "There have been **58 complaints** filed in the last 3 months for the **Ford F‑150** related to the **electrical system**. (Data from vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Electrical System",
+          "make": "Ford",
+          "model": "F-150"
+        },
+        "{\"make\": \"FORD\", \"model\": \"F-150\", \"components\": [{\"component\": \"ELECTRICAL SYSTEM\", \"complaints_last_3_months\": 58, \"complaints_last_12_months\": 346, \"recalls_since_2010\": 12, \"last_recall_month\": \"2026-10\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "type": "history",
+    "question": "How many complaints were filed in the last 3 months for the FORD EDGE POWER TRAIN?",
+    "expected": 41,
+    "answer": "There have been **41 complaints** filed in the last 3 months for the **Ford Edge – Power Train** component. (Data from vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Power Train",
+          "make": "Ford",
+          "model": "Edge"
+        },
+        "{\"make\": \"FORD\", \"model\": \"EDGE\", \"components\": [{\"component\": \"POWER TRAIN\", \"complaints_last_3_months\": 41, \"complaints_last_12_months\": 280, \"recalls_since_2010\": 7, \"last_recall_month\": \"2022-06\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "type": "history",
+    "question": "How many complaints were filed in the last 3 months for the FORD MAVERICK ELECTRICAL SYSTEM?",
+    "expected": 5,
+    "answer": "There have been **5 complaints** filed in the last 3 months for the **Ford Maverick** related to the **electrical system**. (Data from vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Electrical System",
+          "make": "Ford",
+          "model": "Maverick"
+        },
+        "{\"make\": \"FORD\", \"model\": \"MAVERICK\", \"components\": [{\"component\": \"ELECTRICAL SYSTEM\", \"complaints_last_3_months\": 5, \"complaints_last_12_months\": 36, \"recalls_since_2010\": 16, \"last_recall_month\": \"2026-04\", \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "type": "history",
+    "question": "How many complaints were filed in the last 3 months for the HYUNDAI SANTA FE HYBRID POWER TRAIN?",
+    "expected": 13,
+    "answer": "In the last 3 months, **13** complaints were filed for the **Hyundai Santa Fe Hybrid** power‑train. (Data from vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Power Train",
+          "make": "Hyundai",
+          "model": "Santa Fe Hybrid"
+        },
+        "{\"make\": \"HYUNDAI\", \"model\": \"SANTA FE HYBRID\", \"components\": [{\"component\": \"POWER TRAIN\", \"complaints_last_3_months\": 13, \"complaints_last_12_months\": 34, \"recalls_since_2010\": 0, \"last_recall_month\": null, \"open_investigations\": 0}]}"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "type": "history",
+    "question": "How many NHTSA investigations are open right now for the FORD F-150 POWER TRAIN?",
+    "expected": 1,
+    "answer": "The data shows **1 open NHTSA investigation** for the **Ford F‑150 Power Train**. (Source: vehicle_risk_history query).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Powertrain",
+          "make": "Ford",
+          "model": "F-150"
+        },
+        "{\"make\": \"FORD\", \"model\": \"F-150\", \"components\": [{\"component\": \"POWER TRAIN\", \"complaints_last_3_months\": 267, \"complaints_last_12_months\": 1852, \"recalls_since_2010\": 27, \"last_recall_month\": \"2026-09\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "type": "history",
+    "question": "How many NHTSA investigations are open right now for the FORD ESCAPE FUEL SYSTEM?",
+    "expected": 1,
+    "answer": "There is **1 open NHTSA investigation** for the **Ford Escape – Fuel System** (from the vehicle_risk_history data).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Fuel System",
+          "make": "Ford",
+          "model": "Escape"
+        },
+        "{\"make\": \"FORD\", \"model\": \"ESCAPE\", \"components\": [{\"component\": \"FUEL SYSTEM\", \"complaints_last_3_months\": 62, \"complaints_last_12_months\": 257, \"recalls_since_2010\": 12, \"last_recall_month\": \"2026-11\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "type": "history",
+    "question": "How many NHTSA investigations are open right now for the FORD EXPLORER STRUCTURE?",
+    "expected": 1,
+    "answer": "The data shows **1 open NHTSA investigation** for the **Ford Explorer – Structure** component. (Source: vehicle_risk_history)",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Structure",
+          "make": "Ford",
+          "model": "Explorer"
+        },
+        "{\"make\": \"FORD\", \"model\": \"EXPLORER\", \"components\": [{\"component\": \"STRUCTURE\", \"complaints_last_3_months\": 31, \"complaints_last_12_months\": 374, \"recalls_since_2010\": 8, \"last_recall_month\": \"2026-07\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "type": "history",
+    "question": "How many NHTSA investigations are open right now for the FORD F-250 SD BACK OVER PREVENTION?",
+    "expected": 1,
+    "answer": "The data show **1 open NHTSA investigation** for the Ford F‑250 (SD) “Back Over Prevention” component. (Source: vehicle_risk_history query).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "Back Over Prevention",
+          "make": "Ford",
+          "model": "F-250"
+        },
+        "{\"make\": \"FORD\", \"model\": \"F-250 SD\", \"note\": \"matched model F-250 SD for F-250\", \"components\": [{\"component\": \"BACK OVER PREVENTION\", \"complaints_last_3_months\": 3, \"complaints_last_12_months\": 16, \"recalls_since_2010\": 12, \"last_recall_month\": \"2026-07\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "type": "history",
+    "question": "How many NHTSA investigations are open right now for the HONDA ACCORD ENGINE?",
+    "expected": 1,
+    "answer": "The data show **1 open NHTSA investigation** for the Honda Accord’s engine. (Source: vehicle_risk_history for HONDA ACCORD ENGINE).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "ENGINE",
+          "make": "HONDA",
+          "model": "ACCORD"
+        },
+        "{\"make\": \"HONDA\", \"model\": \"ACCORD\", \"components\": [{\"component\": \"ENGINE\", \"complaints_last_3_months\": 34, \"complaints_last_12_months\": 404, \"recalls_since_2010\": 1, \"last_recall_month\": \"2015-03\", \"open_investigations\": 1}]}"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: The gauges on the dash will go blank, flash or have unreadable characters at different times. This happened the first time in February and stopped for a while. Now it is happening more often. Sometimes it will start as it is being driven down the road. There is no warning lamp or anything that happens before it malfunctions. Unless we keep track of the fuel level, we run the risk of running out of gas while driving as the fuel level is part of the gauge.",
+    "expected": "ELECTRICAL SYSTEM",
+    "answer": "ELECTRICAL SYSTEM",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "The gauges on the dash will go blank, flash or have unreadable characters at different times. This happened the first time in February and stopped for a while. Now it is happening more often. Sometimes it will start as it is being driven down the road. There is no warning lamp or anything that happens before it malfunctions. Unless we keep track of the fuel level, we run the risk of running out of gas while driving as the fuel level is part of the gauge."
+        },
+        "{\"top_components\": [{\"component\": \"ELECTRICAL SYSTEM\", \"probability\": 0.9}, {\"component\": \"FUEL SYSTEM\", \"probability\": 0.132}, {\"component\": \"OTHER\", \"probability\": 0.027}], \"predicted_components\": [\"ELECTRICAL SYSTEM\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: The contact owns a 2017 GMC Acadia. The contact stated that while parking the vehicle, the shift to park warning light was illuminated. The vehicle was taken to a dealer where the shifter assembly was replaced; however, the failure recurred. The manufacturer was made aware of the failure. The failure mileage was approximately 20,000.",
+    "expected": "POWER TRAIN",
+    "answer": "POWER TRAIN",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "The contact owns a 2017 GMC Acadia. The contact stated that while parking the vehicle, the shift to park warning light was illuminated. The vehicle was taken to a dealer where the shifter assembly was replaced; however, the failure recurred. The manufacturer was made aware of the failure. The failure mileage was approximately 20,000."
+        },
+        "{\"top_components\": [{\"component\": \"POWER TRAIN\", \"probability\": 0.938}, {\"component\": \"ELECTRICAL SYSTEM\", \"probability\": 0.085}, {\"component\": \"ENGINE\", \"probability\": 0.018}], \"predicted_components\": [\"POWER TRAIN\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: I own a 2025 Kia K5 GT-Line that was purchased new. I have experienced repeated loss of traction and vehicle stability while driving on wet roads.  During normal low-speed turns on wet pavement, the rear of the vehicle can suddenly lose traction and slide sideways when I apply light acceleration. This has occurred multiple times. I am not accelerating aggressively or traveling at an excessive speed when it happens. The loss of rear traction can be sudden enough that I feel I am temporarily losin",
+    "expected": "TIRES",
+    "answer": "POWER TRAIN",
+    "correct": false,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "I own a 2025 Kia K5 GT-Line that was purchased new. I have experienced repeated loss of traction and vehicle stability while driving on wet roads.  During normal low-speed turns on wet pavement, the rear of the vehicle can suddenly lose traction and slide sideways when I apply light acceleration. This has occurred multiple times. I am not accelerating aggressively or traveling at an excessive speed when it happens. The loss of rear traction can be sudden enough that I feel I am temporarily losin"
+        },
+        "{\"top_components\": [{\"component\": \"OTHER\", \"probability\": 0.764}, {\"component\": \"POWER TRAIN\", \"probability\": 0.413}, {\"component\": \"SUSPENSION\", \"probability\": 0.092}], \"predicted_components\": [\"OTHER\", \"POWER TRAIN\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: The contact owns a 2018 Honda Ridgeline. The contact stated that while the vehicle was not being driven, the vehicle remained running, causing the battery to drain. The contact had the vehicle jumpstarted; however, the battery failure recurred. The contact replaced the battery. Upon replacing the battery, several unknown warning lights were illuminated, and the alarm system sounded off throughout the night. The contact called an independent mechanic and was referred to the dealer to have the veh",
+    "expected": "ELECTRICAL SYSTEM",
+    "answer": "ELECTRICAL SYSTEM",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "The contact owns a 2018 Honda Ridgeline. The contact stated that while the vehicle was not being driven, the vehicle remained running, causing the battery to drain. The contact had the vehicle jumpstarted; however, the battery failure recurred. The contact replaced the battery. Upon replacing the battery, several unknown warning lights were illuminated, and the alarm system sounded off throughout the night. The contact called an independent mechanic and was referred to the dealer to have the veh"
+        },
+        "{\"top_components\": [{\"component\": \"ELECTRICAL SYSTEM\", \"probability\": 0.932}, {\"component\": \"ENGINE\", \"probability\": 0.209}, {\"component\": \"OTHER\", \"probability\": 0.064}], \"predicted_components\": [\"ELECTRICAL SYSTEM\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: 2013 KIA SOUL. CONSUMER WRITES SEEKING REIMBURSEMENT FOR REPAIRS TO A FAILED CATALYTIC CONVERTER.  THE CONSUMER STATED THE CATALYTIC CONVERTER FAILED TWICE IN 2 YEARS. THE CONSUMER WAS INFORMED THAT THE  MAY ONLY LAST FOR A YEAR OR TWO. THE CONSUMER BELIEVED THE VEHICLE SHOULD BE COVERED UNDER RECALL 19V120. ",
+    "expected": "ENGINE",
+    "answer": "ENGINE",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "2013 KIA SOUL. CONSUMER WRITES SEEKING REIMBURSEMENT FOR REPAIRS TO A FAILED CATALYTIC CONVERTER.  THE CONSUMER STATED THE CATALYTIC CONVERTER FAILED TWICE IN 2 YEARS. THE CONSUMER WAS INFORMED THAT THE  MAY ONLY LAST FOR A YEAR OR TWO. THE CONSUMER BELIEVED THE VEHICLE SHOULD BE COVERED UNDER RECALL 19V120."
+        },
+        "{\"top_components\": [{\"component\": \"ENGINE\", \"probability\": 0.952}, {\"component\": \"FUEL SYSTEM\", \"probability\": 0.029}, {\"component\": \"POWER TRAIN\", \"probability\": 0.021}], \"predicted_components\": [\"ENGINE\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: This vehicle is driven by my [XXX]  daughter. The service 4x4 light came on . I took it to the dealer and they told me they updated the software. Well not even a week later the 4x4 light was back on and the ABS light. My daughter called me in a panic because the brakes were locking up. She was able to get the truck to the shoulder. I had the vehicle towed to a Jeep Chrysler dealership. I paid over $2500.00 to have vehicle repaired to only have the same 4x4 light on. I took truck back to the deal",
+    "expected": "POWER TRAIN",
+    "answer": "SERVICE BRAKES",
+    "correct": false,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "This vehicle is driven by my [XXX]  daughter. The service 4x4 light came on . I took it to the dealer and they told me they updated the software. Well not even a week later the 4x4 light was back on and the ABS light. My daughter called me in a panic because the brakes were locking up. She was able to get the truck to the shoulder. I had the vehicle towed to a Jeep Chrysler dealership. I paid over $2500.00 to have vehicle repaired to only have the same 4x4 light on. I took truck back to the deal"
+        },
+        "{\"top_components\": [{\"component\": \"SERVICE BRAKES\", \"probability\": 0.824}, {\"component\": \"POWER TRAIN\", \"probability\": 0.168}, {\"component\": \"OTHER\", \"probability\": 0.132}], \"predicted_components\": [\"SERVICE BRAKES\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: The odometer cluster began flickering and froze up disallowing driver the ability to view mileage, fuel level, and other maintenance information.  The safety of all involved will be severely impacted if car runs out of gas during trip. The problem is cited in a number of online posts related to this make and model. The problem is too expensive to diagnose and or repair at a dealership.  The problem increases with outside environmental temperature changes. cluster works occasionally if driver tap",
+    "expected": "FUEL SYSTEM",
+    "answer": "ELECTRICAL SYSTEM",
+    "correct": false,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "The odometer cluster began flickering and froze up disallowing driver the ability to view mileage, fuel level, and other maintenance information.  The safety of all involved will be severely impacted if car runs out of gas during trip. The problem is cited in a number of online posts related to this make and model. The problem is too expensive to diagnose and or repair at a dealership.  The problem increases with outside environmental temperature changes. cluster works occasionally if driver tap"
+        },
+        "{\"top_components\": [{\"component\": \"ELECTRICAL SYSTEM\", \"probability\": 0.921}, {\"component\": \"FUEL SYSTEM\", \"probability\": 0.098}, {\"component\": \"VEHICLE SPEED CONTROL\", \"probability\": 0.068}], \"predicted_components\": [\"ELECTRICAL SYSTEM\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: Car was jerking when acceleration. Dealer inspected the vehicle and said the head gasket is blown. It overheated a day after Honda dealership fixed my water pump.",
+    "expected": "ENGINE",
+    "answer": "ENGINE",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "Car was jerking when acceleration. Dealer inspected the vehicle and said the head gasket is blown. It overheated a day after Honda dealership fixed my water pump."
+        },
+        "{\"top_components\": [{\"component\": \"ENGINE\", \"probability\": 0.973}, {\"component\": \"POWER TRAIN\", \"probability\": 0.081}, {\"component\": \"FUEL SYSTEM\", \"probability\": 0.016}], \"predicted_components\": [\"ENGINE\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: After Toyota replaced the engine on my 2022 Tundra under recall, the truck developed serious issues that were not present before. The engine and powertrain system now knock, shake, stutter, and in multiple instances, the vehicle has shut off completelyâincluding while driving and while stopped at intersections.  These failures pose a significant safety risk to myself and others. Sudden loss of power in traffic or while braking has created close calls, especially when other vehicles are nearby.",
+    "expected": "ENGINE",
+    "answer": "ENGINE",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "After Toyota replaced the engine on my 2022 Tundra under recall, the truck developed serious issues that were not present before. The engine and powertrain system now knock, shake, stutter, and in multiple instances, the vehicle has shut off completely—including while driving and while stopped at intersections. These failures pose a significant safety risk to myself and others. Sudden loss of power in traffic or while braking has created close calls, especially when other vehicles are nearby."
+        },
+        "{\"top_components\": [{\"component\": \"ENGINE\", \"probability\": 0.842}, {\"component\": \"POWER TRAIN\", \"probability\": 0.626}, {\"component\": \"ELECTRICAL SYSTEM\", \"probability\": 0.118}], \"predicted_components\": [\"ENGINE\", \"POWER TRAIN\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "type": "classify",
+    "question": "Which vehicle component does this complaint describe? Answer with the component name only.\n\nComplaint: The contact owns a 2008 BMW 328I. The contact received notification of the NHTSA Campaign Number: 22V119000 (Engine and Engine Cooling) however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The local dealer was notified of the issue and confirmed that parts were not yet available. The manufacturer was not notified of the issue. The contact had not experienced a failure. Parts distr",
+    "expected": "ENGINE",
+    "answer": "ENGINE",
+    "correct": true,
+    "tool_calls": [
+      [
+        "predict_component",
+        {
+          "text": "The contact owns a 2008 BMW 328I. The contact received notification of the NHTSA Campaign Number: 22V119000 (Engine and Engine Cooling) however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The local dealer was notified of the issue and confirmed that parts were not yet available. The manufacturer was not notified of the issue. The contact had not experienced a failure. Parts distr"
+        },
+        "{\"top_components\": [{\"component\": \"ENGINE\", \"probability\": 0.993}, {\"component\": \"POWER TRAIN\", \"probability\": 0.019}, {\"component\": \"AIR BAGS\", \"probability\": 0.006}], \"predicted_components\": [\"ENGINE\"]}"
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "type": "no_data",
+    "question": "Are there any alerts for ZEPHYRMOTORS this month?",
+    "expected": "none",
+    "answer": "There are no early‑warning alerts for **ZEPHYRMOTORS** in the current month (December 2026). This means no risk signals (neither “list A” follow‑up risk nor “list B” possible new problems) were issued for that make.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "ZEPHYRMOTORS"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [], \"note\": \"List B = possible new problems, list A = follow-up risk. Risk signals, not confirmed defects.\"}"
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "type": "no_data",
+    "question": "How many recalls since 2010 does the ZEPHYRMOTORS ROADSTER ENGINE have?",
+    "expected": "none",
+    "answer": "The request to retrieve the recall count for the ZEPHYRMOTORS ROADSTER ENGINE returned an error, so I can’t provide that number.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "component": "ENGINE",
+          "make": "ZEPHYRMOTORS",
+          "model": "ROADSTER"
+        },
+        "{\"make\": \"ZEPHYRMOTORS\", \"model\": \"ROADSTER\", \"components\": []}"
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "type": "no_data",
+    "question": "What is the risk history of the ZEPHYRMOTORS ROADSTER?",
+    "expected": "none",
+    "answer": "The vehicle‑risk history query for **ZEPHYRMOTORS ROADSTER** returned no data. This means there are no recorded complaints, recalls, or open NHTSA investigations for that make and model in the database.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "vehicle_risk_history",
+        {
+          "make": "ZEPHYRMOTORS",
+          "model": "ROADSTER"
+        },
+        "{\"make\": \"ZEPHYRMOTORS\", \"model\": \"ROADSTER\", \"components\": []}"
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "type": "no_data",
+    "question": "How many ENGINE complaints are there for ZEPHYRMOTORS?",
+    "expected": "none",
+    "answer": "There are **0** ENGINE complaints for ZEPHYRMOTORS (count used).",
+    "correct": true,
+    "tool_calls": [
+      [
+        "count_complaints",
+        {
+          "component": "ENGINE",
+          "make": "ZEPHYRMOTORS"
+        },
+        "{\"count\": 0}"
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "type": "no_data",
+    "question": "Is the ZEPHYRMOTORS ROADSTER AIR BAGS alert in list A or list B this month?",
+    "expected": "none",
+    "answer": "There is no early‑warning alert for the **ZEPHYRMOTORS Roadster air‑bag** in either List A (follow‑up risk) or List B (possible new problem) for this month. The get_current_alerts call returned an empty list.",
+    "correct": true,
+    "tool_calls": [
+      [
+        "get_current_alerts",
+        {
+          "alert_list": "both",
+          "limit": 25,
+          "make": "ZEPHYRMOTORS"
+        },
+        "{\"month\": \"2026-12\", \"alerts\": [], \"note\": \"List B = possible new problems, list A = follow-up risk. Risk signals, not confirmed defects.\"}"
+      ]
+    ]
+  }
+]

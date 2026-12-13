@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+
+# PyCharm
+.idea/
+
+# Data and large model files
+data/
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.pt
+models/**/*.safetensors
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+# Leftovers
+*.tmp
+eval/
+
+# Jupyter
+.ipynb_checkpoints/

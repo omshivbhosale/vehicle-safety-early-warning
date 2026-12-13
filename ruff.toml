@@ -1,0 +1,4 @@
+# Lint the pipeline code and tests. Notebooks are for exploration, and ruff
+# checks each notebook cell separately, so cells that reuse earlier variables
+# would be flagged as errors.
+extend-exclude = ["notebooks"]

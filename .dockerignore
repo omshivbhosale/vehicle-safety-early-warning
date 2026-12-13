@@ -1,0 +1,21 @@
+.venv
+.idea
+.git
+.github
+.env
+.env.*
+data
+notebooks
+evals
+eval
+tests
+**/__pycache__
+**/*.tmp
+.pytest_cache
+.ruff_cache
+.DS_Store
+# Trained model files live in data/ and are mounted at run time, not copied in.
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.pt
+models/**/*.safetensors

@@ -22,6 +22,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score
 
 from models.classifier.data import merge_component, parse_filing_date
+from models.early_warning.explain import add_reasons
 from pipelines.normalize import normalize_make
 
 KEY = ["MAKE", "MODEL", "COMP"]
@@ -682,7 +683,8 @@ def current_alerts(
     """Train on all labelled history and score the latest month: this month's alerts.
 
     Returns the two alert lists (A: follow-up risk, B: new problems) with each
-    series' score, rank within its list, and the main signals behind it.
+    series' score, rank within its list, the main signals behind it, and the top 3
+    reasons for its score (REASONS and WHY, from LightGBM's SHAP values).
     If save_dir is given, both LightGBM models are saved there with their features.
     """
     candidates = FEATURES + TEXT_FEATURES + INV_FEATURES
@@ -704,7 +706,13 @@ def current_alerts(
     alerts["RANK"] = alerts.groupby("LIST")["SCORE"].rank(ascending=False).astype(int)
     shown = [c for c in ALERT_COLUMNS if c in alerts.columns]
     columns = ["LIST", "RANK", "SCORE", "SID", "MONTH"] + KEY + shown
-    return alerts.sort_values(["LIST", "RANK"])[columns].reset_index(drop=True)
+    alerts = alerts.sort_values(["LIST", "RANK"])[columns].reset_index(drop=True)
+    return add_reasons(
+        alerts,
+        latest,
+        (model.booster_, features),
+        (specialist.booster_, complaint_only),
+    )
 
 
 def recent_complaints(

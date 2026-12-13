@@ -23,7 +23,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 3.0,
       "kw_stall3": 33.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "prior_recalls",
+          "value": 27.0,
+          "impact": 1.294,
+          "text": "27 past recalls"
+        },
+        {
+          "feature": "months_since_recall",
+          "value": 3.0,
+          "impact": 1.279,
+          "text": "recalled 3 mo ago"
+        },
+        {
+          "feature": "c12",
+          "value": 1852.0,
+          "impact": 0.712,
+          "text": "1,852 complaints in 12 mo"
+        }
+      ],
+      "WHY": "27 past recalls \u00b7 recalled 3 mo ago \u00b7 1,852 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -47,7 +68,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 3.0,
       "kw_stall3": 8.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 6.0,
+          "impact": 1.627,
+          "text": "recalled 6 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 13.0,
+          "impact": 1.075,
+          "text": "13 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 223.0,
+          "impact": 0.666,
+          "text": "223 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 6 mo ago \u00b7 13 past recalls \u00b7 223 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -71,7 +113,28 @@
       "make_comp_inv_open": 7.0,
       "kw_fire3": 7.0,
       "kw_stall3": 9.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.623,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 15.0,
+          "impact": 1.08,
+          "text": "15 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 134.0,
+          "impact": 0.411,
+          "text": "134 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 15 past recalls \u00b7 134 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -95,7 +158,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 4.0,
       "kw_stall3": 17.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 2.0,
+          "impact": 1.608,
+          "text": "recalled 2 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 0.863,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 346.0,
+          "impact": 0.825,
+          "text": "346 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 2 mo ago \u00b7 12 past recalls \u00b7 346 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -119,7 +203,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 0.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 8.0,
+          "impact": 1.606,
+          "text": "recalled 8 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 16.0,
+          "impact": 1.249,
+          "text": "16 past recalls"
+        },
+        {
+          "feature": "age3",
+          "value": 2.6,
+          "impact": 0.282,
+          "text": "vehicles ~2.6 yrs old"
+        }
+      ],
+      "WHY": "recalled 8 mo ago \u00b7 16 past recalls \u00b7 vehicles ~2.6 yrs old"
     },
     {
       "LIST": "A",
@@ -143,7 +248,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 7.0,
       "kw_stall3": 8.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 7.0,
+          "impact": 1.507,
+          "text": "recalled 7 mo ago"
+        },
+        {
+          "feature": "c12",
+          "value": 279.0,
+          "impact": 0.824,
+          "text": "279 complaints in 12 mo"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 10.0,
+          "impact": 0.818,
+          "text": "10 past recalls"
+        }
+      ],
+      "WHY": "recalled 7 mo ago \u00b7 279 complaints in 12 mo \u00b7 10 past recalls"
     },
     {
       "LIST": "A",
@@ -167,7 +293,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 8.0,
       "kw_stall3": 32.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 7.0,
+          "impact": 1.475,
+          "text": "recalled 7 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 1.136,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 658.0,
+          "impact": 0.567,
+          "text": "658 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 7 mo ago \u00b7 12 past recalls \u00b7 658 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -191,7 +338,28 @@
       "make_comp_inv_open": 7.0,
       "kw_fire3": 50.0,
       "kw_stall3": 29.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.414,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 0.863,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 918.0,
+          "impact": 0.672,
+          "text": "918 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 12 past recalls \u00b7 918 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -215,7 +383,28 @@
       "make_comp_inv_open": 11.0,
       "kw_fire3": 18.0,
       "kw_stall3": 9.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.28,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 0.893,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 257.0,
+          "impact": 0.617,
+          "text": "257 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 12 past recalls \u00b7 257 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -239,7 +428,28 @@
       "make_comp_inv_open": 11.0,
       "kw_fire3": 19.0,
       "kw_stall3": 11.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.351,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 7.0,
+          "impact": 0.828,
+          "text": "7 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 268.0,
+          "impact": 0.511,
+          "text": "268 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 7 past recalls \u00b7 268 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -263,7 +473,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 6.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.731,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 11.0,
+          "impact": 1.037,
+          "text": "11 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 86.0,
+          "impact": 0.439,
+          "text": "86 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 11 past recalls \u00b7 86 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -287,7 +518,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 2.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 5.0,
+          "impact": 1.6,
+          "text": "recalled 5 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 11.0,
+          "impact": 0.95,
+          "text": "11 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 36.0,
+          "impact": 0.344,
+          "text": "36 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 5 mo ago \u00b7 11 past recalls \u00b7 36 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -311,7 +563,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 1.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 4.0,
+          "impact": 1.513,
+          "text": "recalled 4 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 8.0,
+          "impact": 0.989,
+          "text": "8 past recalls"
+        },
+        {
+          "feature": "age3",
+          "value": 3.0,
+          "impact": 0.384,
+          "text": "vehicles ~3.0 yrs old"
+        }
+      ],
+      "WHY": "recalled 4 mo ago \u00b7 8 past recalls \u00b7 vehicles ~3.0 yrs old"
     },
     {
       "LIST": "A",
@@ -335,7 +608,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 1.0,
       "kw_stall3": 3.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 8.0,
+          "impact": 1.481,
+          "text": "recalled 8 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 8.0,
+          "impact": 0.928,
+          "text": "8 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 81.0,
+          "impact": 0.379,
+          "text": "81 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 8 mo ago \u00b7 8 past recalls \u00b7 81 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -359,7 +653,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 0.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 4.0,
+          "impact": 1.719,
+          "text": "recalled 4 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 8.0,
+          "impact": 0.828,
+          "text": "8 past recalls"
+        },
+        {
+          "feature": "age3",
+          "value": 2.5,
+          "impact": 0.399,
+          "text": "vehicles ~2.5 yrs old"
+        }
+      ],
+      "WHY": "recalled 4 mo ago \u00b7 8 past recalls \u00b7 vehicles ~2.5 yrs old"
     },
     {
       "LIST": "A",
@@ -383,7 +698,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 0.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 9.0,
+          "impact": 1.532,
+          "text": "recalled 9 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 14.0,
+          "impact": 0.995,
+          "text": "14 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 31.0,
+          "impact": 0.386,
+          "text": "31 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 9 mo ago \u00b7 14 past recalls \u00b7 31 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -407,7 +743,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 0.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 5.0,
+          "impact": 1.338,
+          "text": "recalled 5 mo ago"
+        },
+        {
+          "feature": "c12",
+          "value": 374.0,
+          "impact": 0.762,
+          "text": "374 complaints in 12 mo"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 8.0,
+          "impact": 0.679,
+          "text": "8 past recalls"
+        }
+      ],
+      "WHY": "recalled 5 mo ago \u00b7 374 complaints in 12 mo \u00b7 8 past recalls"
     },
     {
       "LIST": "A",
@@ -431,7 +788,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 11.0,
       "kw_stall3": 4.0,
-      "kw_no_deploy3": 1.0
+      "kw_no_deploy3": 1.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 3.0,
+          "impact": 1.402,
+          "text": "recalled 3 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 10.0,
+          "impact": 0.932,
+          "text": "10 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 125.0,
+          "impact": 0.442,
+          "text": "125 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 3 mo ago \u00b7 10 past recalls \u00b7 125 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -455,7 +833,28 @@
       "make_comp_inv_open": 7.0,
       "kw_fire3": 0.0,
       "kw_stall3": 1.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 4.0,
+          "impact": 1.473,
+          "text": "recalled 4 mo ago"
+        },
+        {
+          "feature": "c12",
+          "value": 39.0,
+          "impact": 0.614,
+          "text": "39 complaints in 12 mo"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 3.0,
+          "impact": 0.379,
+          "text": "3 past recalls"
+        }
+      ],
+      "WHY": "recalled 4 mo ago \u00b7 39 complaints in 12 mo \u00b7 3 past recalls"
     },
     {
       "LIST": "A",
@@ -479,7 +878,28 @@
       "make_comp_inv_open": 8.0,
       "kw_fire3": 2.0,
       "kw_stall3": 1.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 6.0,
+          "impact": 1.54,
+          "text": "recalled 6 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 6.0,
+          "impact": 0.576,
+          "text": "6 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 47.0,
+          "impact": 0.416,
+          "text": "47 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 6 mo ago \u00b7 6 past recalls \u00b7 47 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -503,7 +923,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 5.0,
       "kw_stall3": 5.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 10.0,
+          "impact": 1.535,
+          "text": "recalled 10 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 9.0,
+          "impact": 0.953,
+          "text": "9 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 72.0,
+          "impact": 0.349,
+          "text": "72 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 10 mo ago \u00b7 9 past recalls \u00b7 72 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -527,7 +968,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 7.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 1.0,
+          "impact": 1.739,
+          "text": "recalled 1 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 13.0,
+          "impact": 1.006,
+          "text": "13 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 98.0,
+          "impact": 0.406,
+          "text": "98 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 1 mo ago \u00b7 13 past recalls \u00b7 98 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -551,7 +1013,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 3.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 6.0,
+          "impact": 1.622,
+          "text": "recalled 6 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 1.031,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 153.0,
+          "impact": 0.494,
+          "text": "153 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 6 mo ago \u00b7 12 past recalls \u00b7 153 complaints in 12 mo"
     },
     {
       "LIST": "A",
@@ -575,7 +1058,28 @@
       "make_comp_inv_open": 14.0,
       "kw_fire3": 0.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 5.0,
+          "impact": 1.421,
+          "text": "recalled 5 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 12.0,
+          "impact": 0.749,
+          "text": "12 past recalls"
+        },
+        {
+          "feature": "inv_open",
+          "value": 1.0,
+          "impact": 0.316,
+          "text": "1 open NHTSA probe"
+        }
+      ],
+      "WHY": "recalled 5 mo ago \u00b7 12 past recalls \u00b7 1 open NHTSA probe"
     },
     {
       "LIST": "A",
@@ -599,7 +1103,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 1.0,
       "kw_stall3": 0.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "months_since_recall",
+          "value": 2.0,
+          "impact": 1.47,
+          "text": "recalled 2 mo ago"
+        },
+        {
+          "feature": "prior_recalls",
+          "value": 6.0,
+          "impact": 0.761,
+          "text": "6 past recalls"
+        },
+        {
+          "feature": "c12",
+          "value": 35.0,
+          "impact": 0.461,
+          "text": "35 complaints in 12 mo"
+        }
+      ],
+      "WHY": "recalled 2 mo ago \u00b7 6 past recalls \u00b7 35 complaints in 12 mo"
     },
     {
       "LIST": "B",
@@ -623,7 +1148,28 @@
       "make_comp_inv_open": 7.0,
       "kw_fire3": 5.0,
       "kw_stall3": 4.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 184.0,
+          "impact": 0.852,
+          "text": "184 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 25.0,
+          "impact": 0.3,
+          "text": "25 complaints in 3 mo"
+        },
+        {
+          "feature": "share_of_make3",
+          "value": 0.006508721687060661,
+          "impact": 0.249,
+          "text": "1% of FORD complaints (3 mo)"
+        }
+      ],
+      "WHY": "184 complaints in 12 mo \u00b7 25 complaints in 3 mo \u00b7 1% of FORD complaints (3 mo)"
     },
     {
       "LIST": "B",
@@ -647,7 +1193,28 @@
       "make_comp_inv_open": 13.0,
       "kw_fire3": 3.0,
       "kw_stall3": 10.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 404.0,
+          "impact": 0.956,
+          "text": "404 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 6.294117647058823,
+          "impact": 0.492,
+          "text": "vehicles ~6.3 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 34.0,
+          "impact": 0.385,
+          "text": "34 complaints in 3 mo"
+        }
+      ],
+      "WHY": "404 complaints in 12 mo \u00b7 vehicles ~6.3 yrs old \u00b7 34 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -671,7 +1238,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 8.0,
       "kw_stall3": 11.0,
-      "kw_no_deploy3": 2.0
+      "kw_no_deploy3": 2.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.644859813084112,
+          "impact": 0.638,
+          "text": "vehicles ~1.6 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 377.0,
+          "impact": 0.532,
+          "text": "377 complaints in 12 mo"
+        },
+        {
+          "feature": "injured3",
+          "value": 8.0,
+          "impact": 0.404,
+          "text": "8 injury reports in 3 mo"
+        }
+      ],
+      "WHY": "vehicles ~1.6 yrs old \u00b7 377 complaints in 12 mo \u00b7 8 injury reports in 3 mo"
     },
     {
       "LIST": "B",
@@ -695,7 +1283,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 4.0,
       "kw_stall3": 10.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 280.0,
+          "impact": 0.96,
+          "text": "280 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 6.7560975609756095,
+          "impact": 0.461,
+          "text": "vehicles ~6.8 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 41.0,
+          "impact": 0.382,
+          "text": "41 complaints in 3 mo"
+        }
+      ],
+      "WHY": "280 complaints in 12 mo \u00b7 vehicles ~6.8 yrs old \u00b7 41 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -719,7 +1328,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 1.0,
       "kw_stall3": 5.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.0769230769230769,
+          "impact": 1.055,
+          "text": "vehicles ~1.1 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 34.0,
+          "impact": 0.53,
+          "text": "34 complaints in 12 mo"
+        },
+        {
+          "feature": "months_active",
+          "value": 52.0,
+          "impact": 0.193,
+          "text": "52 months of complaints"
+        }
+      ],
+      "WHY": "vehicles ~1.1 yrs old \u00b7 34 complaints in 12 mo \u00b7 52 months of complaints"
     },
     {
       "LIST": "B",
@@ -743,7 +1373,28 @@
       "make_comp_inv_open": 13.0,
       "kw_fire3": 3.0,
       "kw_stall3": 13.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 249.0,
+          "impact": 1.01,
+          "text": "249 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 5.388888888888889,
+          "impact": 0.553,
+          "text": "vehicles ~5.4 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 36.0,
+          "impact": 0.388,
+          "text": "36 complaints in 3 mo"
+        }
+      ],
+      "WHY": "249 complaints in 12 mo \u00b7 vehicles ~5.4 yrs old \u00b7 36 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -767,7 +1418,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 6.0,
       "kw_stall3": 14.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 164.0,
+          "impact": 0.919,
+          "text": "164 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 26.0,
+          "impact": 0.283,
+          "text": "26 complaints in 3 mo"
+        },
+        {
+          "feature": "kw_stall3",
+          "value": 14.0,
+          "impact": 0.278,
+          "text": "14 mention stalling (3 mo)"
+        }
+      ],
+      "WHY": "164 complaints in 12 mo \u00b7 26 complaints in 3 mo \u00b7 14 mention stalling (3 mo)"
     },
     {
       "LIST": "B",
@@ -791,7 +1463,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 1.0,
       "kw_stall3": 1.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 0.4166666666666667,
+          "impact": 1.096,
+          "text": "vehicles ~0.4 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 22.0,
+          "impact": 0.372,
+          "text": "22 complaints in 12 mo"
+        },
+        {
+          "feature": "comp_growth",
+          "value": 0.7935889754343918,
+          "impact": 0.366,
+          "text": "service brakes complaints (all makes) 0.8x usual"
+        }
+      ],
+      "WHY": "vehicles ~0.4 yrs old \u00b7 22 complaints in 12 mo \u00b7 service brakes complaints (all makes) 0.8x usual"
     },
     {
       "LIST": "B",
@@ -815,7 +1508,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 1.0,
       "kw_stall3": 6.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.1,
+          "impact": 1.037,
+          "text": "vehicles ~1.1 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 43.0,
+          "impact": 0.505,
+          "text": "43 complaints in 12 mo"
+        },
+        {
+          "feature": "months_active",
+          "value": 52.0,
+          "impact": 0.211,
+          "text": "52 months of complaints"
+        }
+      ],
+      "WHY": "vehicles ~1.1 yrs old \u00b7 43 complaints in 12 mo \u00b7 52 months of complaints"
     },
     {
       "LIST": "B",
@@ -839,7 +1553,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 2.0,
       "kw_stall3": 1.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 110.0,
+          "impact": 0.953,
+          "text": "110 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 7.7894736842105265,
+          "impact": 0.419,
+          "text": "vehicles ~7.8 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 19.0,
+          "impact": 0.242,
+          "text": "19 complaints in 3 mo"
+        }
+      ],
+      "WHY": "110 complaints in 12 mo \u00b7 vehicles ~7.8 yrs old \u00b7 19 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -863,7 +1598,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 15.0,
       "kw_stall3": 3.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 215.0,
+          "impact": 0.78,
+          "text": "215 complaints in 12 mo"
+        },
+        {
+          "feature": "c1",
+          "value": 153.0,
+          "impact": 0.436,
+          "text": "153 complaints last month"
+        },
+        {
+          "feature": "c3",
+          "value": 163.0,
+          "impact": 0.385,
+          "text": "163 complaints in 3 mo"
+        }
+      ],
+      "WHY": "215 complaints in 12 mo \u00b7 153 complaints last month \u00b7 163 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -887,7 +1643,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 14.0,
       "kw_stall3": 17.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 237.0,
+          "impact": 1.275,
+          "text": "237 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 40.0,
+          "impact": 0.387,
+          "text": "40 complaints in 3 mo"
+        },
+        {
+          "feature": "kw_fire3",
+          "value": 14.0,
+          "impact": 0.298,
+          "text": "14 mention fire/smoke (3 mo)"
+        }
+      ],
+      "WHY": "237 complaints in 12 mo \u00b7 40 complaints in 3 mo \u00b7 14 mention fire/smoke (3 mo)"
     },
     {
       "LIST": "B",
@@ -911,7 +1688,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 0.0,
       "kw_stall3": 1.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 4.416666666666667,
+          "impact": 0.684,
+          "text": "vehicles ~4.4 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 26.0,
+          "impact": 0.418,
+          "text": "26 complaints in 12 mo"
+        },
+        {
+          "feature": "comp_growth",
+          "value": 0.8425976884975234,
+          "impact": 0.23,
+          "text": "structure complaints (all makes) 0.8x usual"
+        }
+      ],
+      "WHY": "vehicles ~4.4 yrs old \u00b7 26 complaints in 12 mo \u00b7 structure complaints (all makes) 0.8x usual"
     },
     {
       "LIST": "B",
@@ -935,7 +1733,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 0.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 0.3333333333333333,
+          "impact": 0.938,
+          "text": "vehicles ~0.3 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 27.0,
+          "impact": 0.362,
+          "text": "27 complaints in 12 mo"
+        },
+        {
+          "feature": "comp_growth",
+          "value": 0.8482478097622028,
+          "impact": 0.242,
+          "text": "forward collision avoidance complaints (all makes) 0.8x usual"
+        }
+      ],
+      "WHY": "vehicles ~0.3 yrs old \u00b7 27 complaints in 12 mo \u00b7 forward collision avoidance complaints (all makes) 0.8x usual"
     },
     {
       "LIST": "B",
@@ -959,7 +1778,28 @@
       "make_comp_inv_open": 10.0,
       "kw_fire3": 2.0,
       "kw_stall3": 11.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 210.0,
+          "impact": 0.951,
+          "text": "210 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 5.724137931034483,
+          "impact": 0.479,
+          "text": "vehicles ~5.7 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 29.0,
+          "impact": 0.354,
+          "text": "29 complaints in 3 mo"
+        }
+      ],
+      "WHY": "210 complaints in 12 mo \u00b7 vehicles ~5.7 yrs old \u00b7 29 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -983,7 +1823,28 @@
       "make_comp_inv_open": 1.0,
       "kw_fire3": 0.0,
       "kw_stall3": 22.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 3.6041666666666665,
+          "impact": 0.811,
+          "text": "vehicles ~3.6 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 130.0,
+          "impact": 0.668,
+          "text": "130 complaints in 12 mo"
+        },
+        {
+          "feature": "kw_stall3",
+          "value": 22.0,
+          "impact": 0.386,
+          "text": "22 mention stalling (3 mo)"
+        }
+      ],
+      "WHY": "vehicles ~3.6 yrs old \u00b7 130 complaints in 12 mo \u00b7 22 mention stalling (3 mo)"
     },
     {
       "LIST": "B",
@@ -1007,7 +1868,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 1.0,
       "kw_stall3": 4.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.0,
+          "impact": 1.219,
+          "text": "vehicles ~1.0 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 17.0,
+          "impact": 0.391,
+          "text": "17 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 7.0,
+          "impact": 0.164,
+          "text": "7 complaints in 3 mo"
+        }
+      ],
+      "WHY": "vehicles ~1.0 yrs old \u00b7 17 complaints in 12 mo \u00b7 7 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -1031,7 +1913,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 12.0,
       "kw_stall3": 16.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 307.0,
+          "impact": 0.67,
+          "text": "307 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 4.442622950819672,
+          "impact": 0.494,
+          "text": "vehicles ~4.4 yrs old"
+        },
+        {
+          "feature": "kw_stall3",
+          "value": 16.0,
+          "impact": 0.39,
+          "text": "16 mention stalling (3 mo)"
+        }
+      ],
+      "WHY": "307 complaints in 12 mo \u00b7 vehicles ~4.4 yrs old \u00b7 16 mention stalling (3 mo)"
     },
     {
       "LIST": "B",
@@ -1055,7 +1958,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 5.0,
       "kw_stall3": 10.0,
-      "kw_no_deploy3": 1.0
+      "kw_no_deploy3": 1.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.3176470588235294,
+          "impact": 0.722,
+          "text": "vehicles ~1.3 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 253.0,
+          "impact": 0.708,
+          "text": "253 complaints in 12 mo"
+        },
+        {
+          "feature": "injured3",
+          "value": 7.0,
+          "impact": 0.4,
+          "text": "7 injury reports in 3 mo"
+        }
+      ],
+      "WHY": "vehicles ~1.3 yrs old \u00b7 253 complaints in 12 mo \u00b7 7 injury reports in 3 mo"
     },
     {
       "LIST": "B",
@@ -1079,7 +2003,28 @@
       "make_comp_inv_open": 7.0,
       "kw_fire3": 2.0,
       "kw_stall3": 10.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 139.0,
+          "impact": 0.649,
+          "text": "139 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 6.565217391304348,
+          "impact": 0.475,
+          "text": "vehicles ~6.6 yrs old"
+        },
+        {
+          "feature": "c3",
+          "value": 23.0,
+          "impact": 0.211,
+          "text": "23 complaints in 3 mo"
+        }
+      ],
+      "WHY": "139 complaints in 12 mo \u00b7 vehicles ~6.6 yrs old \u00b7 23 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -1103,7 +2048,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 0.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 134.0,
+          "impact": 0.636,
+          "text": "134 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 1.8,
+          "impact": 0.58,
+          "text": "vehicles ~1.8 yrs old"
+        },
+        {
+          "feature": "months_active",
+          "value": 48.0,
+          "impact": 0.429,
+          "text": "48 months of complaints"
+        }
+      ],
+      "WHY": "134 complaints in 12 mo \u00b7 vehicles ~1.8 yrs old \u00b7 48 months of complaints"
     },
     {
       "LIST": "B",
@@ -1127,7 +2093,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 1.0,
       "kw_stall3": 3.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 0.75,
+          "impact": 1.159,
+          "text": "vehicles ~0.8 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 46.0,
+          "impact": 0.375,
+          "text": "46 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 12.0,
+          "impact": 0.145,
+          "text": "12 complaints in 3 mo"
+        }
+      ],
+      "WHY": "vehicles ~0.8 yrs old \u00b7 46 complaints in 12 mo \u00b7 12 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -1151,7 +2138,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 1.0,
       "kw_stall3": 8.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 3.8125,
+          "impact": 0.636,
+          "text": "vehicles ~3.8 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 167.0,
+          "impact": 0.473,
+          "text": "167 complaints in 12 mo"
+        },
+        {
+          "feature": "c3",
+          "value": 48.0,
+          "impact": 0.284,
+          "text": "48 complaints in 3 mo"
+        }
+      ],
+      "WHY": "vehicles ~3.8 yrs old \u00b7 167 complaints in 12 mo \u00b7 48 complaints in 3 mo"
     },
     {
       "LIST": "B",
@@ -1175,7 +2183,28 @@
       "make_comp_inv_open": 2.0,
       "kw_fire3": 1.0,
       "kw_stall3": 6.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "age3",
+          "value": 1.0,
+          "impact": 1.043,
+          "text": "vehicles ~1.0 yrs old"
+        },
+        {
+          "feature": "c12",
+          "value": 38.0,
+          "impact": 0.479,
+          "text": "38 complaints in 12 mo"
+        },
+        {
+          "feature": "kw_stall3",
+          "value": 6.0,
+          "impact": 0.155,
+          "text": "6 mention stalling (3 mo)"
+        }
+      ],
+      "WHY": "vehicles ~1.0 yrs old \u00b7 38 complaints in 12 mo \u00b7 6 mention stalling (3 mo)"
     },
     {
       "LIST": "B",
@@ -1199,7 +2228,28 @@
       "make_comp_inv_open": 0.0,
       "kw_fire3": 0.0,
       "kw_stall3": 2.0,
-      "kw_no_deploy3": 0.0
+      "kw_no_deploy3": 0.0,
+      "REASONS": [
+        {
+          "feature": "c12",
+          "value": 102.0,
+          "impact": 0.807,
+          "text": "102 complaints in 12 mo"
+        },
+        {
+          "feature": "age3",
+          "value": 5.636363636363637,
+          "impact": 0.392,
+          "text": "vehicles ~5.6 yrs old"
+        },
+        {
+          "feature": "share_of_make3",
+          "value": 0.003861003861003861,
+          "impact": 0.212,
+          "text": "0% of HONDA complaints (3 mo)"
+        }
+      ],
+      "WHY": "102 complaints in 12 mo \u00b7 vehicles ~5.6 yrs old \u00b7 0% of HONDA complaints (3 mo)"
     }
   ],
   "complaints": [

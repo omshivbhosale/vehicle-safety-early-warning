@@ -69,18 +69,6 @@ def page_alerts() -> None:
         "signals for review, not confirmed defects."
     )
 
-    shown = [
-        "RANK",
-        "MAKE",
-        "MODEL",
-        "COMP",
-        "SCORE",
-        "c3",
-        "crash3",
-        "prior_recalls",
-        "inv_open",
-    ]
-    shown = [c for c in shown if c in alerts.columns]
     names = {
         "RANK": "rank",
         "MAKE": "make",
@@ -91,10 +79,18 @@ def page_alerts() -> None:
         "crash3": "crashes (3 mo)",
         "prior_recalls": "past recalls",
         "inv_open": "open probes",
+        "WHY": "why flagged (top 3 reasons)",
     }
-    counts = [
-        names[c] for c in shown if c in ("c3", "crash3", "prior_recalls", "inv_open")
-    ]
+    detail = [c for c in ("c3", "crash3", "prior_recalls", "inv_open") if c in alerts]
+    has_why = "WHY" in alerts.columns
+    # With reasons, the table shows them and the counts move to the panel below.
+    shown = ["RANK", "MAKE", "MODEL", "COMP", "SCORE"] + (
+        ["WHY"] if has_why else detail
+    )
+    counts = [names[c] for c in shown if c in detail]
+    widths = {names["MODEL"]: st.column_config.TextColumn(names["MODEL"], width=130)}
+    if has_why:
+        widths[names["WHY"]] = st.column_config.TextColumn(names["WHY"], width=600)
     for code, title in (
         ("B", "List B: possible new problems (no recall in the last 2 years)"),
         ("A", "List A: follow-up risk (recalled in the last 2 years)"),
@@ -107,14 +103,39 @@ def page_alerts() -> None:
             hide_index=True,
             width="stretch",
             height=35 * 11 + 3,
+            column_config=widths,
         )
 
-    st.subheader("Recent complaints for an alerted vehicle")
+    st.subheader("Why this alert, and its recent complaints")
     labels = alerts.apply(
         lambda r: f"{r.MAKE} {r.MODEL} | {r.COMP} (list {r.LIST})", axis=1
     )
     choice = st.selectbox("Vehicle", labels.tolist())
     row = alerts.iloc[labels.tolist().index(choice)]
+    tiles = st.columns(1 + len(detail))
+    tiles[0].metric("risk", f"{row.SCORE:.2f}")
+    for tile, col in zip(tiles[1:], detail):
+        value = row[col]
+        tile.metric(names[col], 0 if pd.isna(value) else int(value))
+    reasons = row.get("REASONS") if has_why else None
+    if isinstance(reasons, list) and reasons:
+        why = pd.DataFrame(reasons)
+        st.altair_chart(
+            alt.Chart(why)
+            .mark_bar()
+            .encode(
+                x=alt.X("impact:Q", title="push toward a recall alert (log-odds)"),
+                y=alt.Y("text:N", sort="-x", title=None, axis=alt.Axis(labelLimit=420)),
+                tooltip=[alt.Tooltip("text:N", title="reason"), "impact:Q"],
+            )
+            .properties(height=40 * len(why) + 30),
+            width="stretch",
+        )
+        st.caption(
+            "Bars are SHAP values from the LightGBM model: how much each signal raised "
+            "this series' score above the average series. Only signals that raised it "
+            "are shown."
+        )
     texts = complaints[
         (complaints["MAKE"] == row.MAKE)
         & (complaints["MODEL"] == row.MODEL)

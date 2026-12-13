@@ -71,7 +71,8 @@ TOOL_SCHEMAS = [
             "description": (
                 "This month's early-warning alerts: vehicle model/component series most likely "
                 "to get a recall in the next 6 months. List B = possible new problems (no recall "
-                "in 2 years), list A = follow-up risk (recent recall). Alerts are risk signals, "
+                "in 2 years), list A = follow-up risk (recent recall). Each alert includes "
+                "why_flagged: the top 3 reasons behind its score. Alerts are risk signals, "
                 "not confirmed defects."
             ),
             "parameters": {
@@ -263,6 +264,7 @@ def get_current_alerts(
         "c3",
         "prior_recalls",
         "inv_open",
+        "WHY",
     ]
     names = {
         "COMP": "component",
@@ -270,6 +272,7 @@ def get_current_alerts(
         "c3": "complaints_last_3_months",
         "prior_recalls": "recalls_since_2010",
         "inv_open": "open_investigations",
+        "WHY": "why_flagged",
         "LIST": "list",
         "RANK": "rank",
         "MAKE": "make",

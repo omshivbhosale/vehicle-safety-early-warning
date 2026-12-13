@@ -300,6 +300,27 @@ def test_current_alerts_scores_the_latest_month_in_two_lists(tmp_path):
     assert len(alerts) == 6
     assert set(alerts["LIST"]) <= {"A", "B"}
     assert alerts.groupby("LIST")["RANK"].min().eq(1).all()
+    # every alert carries up to 3 reasons, each one raising its score
+    assert alerts["REASONS"].map(len).between(1, 3).all()
+    assert all(r["impact"] > 0 for rs in alerts["REASONS"] for r in rs)
+    assert (alerts["WHY"].str.len() > 0).all()
+
+    # the saved models give the same scores and reasons as the in-memory ones
+    import json
+
+    from models.early_warning.explain import explain_saved_alerts
+
+    path = tmp_path / "current_alerts.json"
+    plain = alerts.drop(columns=["REASONS", "WHY"]).astype({"MONTH": str})
+    path.write_text(
+        json.dumps(
+            {"month": str(months[-1].date()), "alerts": plain.to_dict("records")}
+        )
+    )
+    panel_path = tmp_path / "panel.parquet"
+    panel.to_parquet(panel_path)
+    again = explain_saved_alerts(path, panel_path, tmp_path / "models")
+    assert again["WHY"].tolist() == alerts["WHY"].tolist()
 
     complaints = pd.DataFrame(
         {

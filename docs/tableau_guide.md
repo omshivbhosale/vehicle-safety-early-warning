@@ -14,7 +14,7 @@ the Hyundai Ioniq 5 case study.
    python -m reports.case_study
    python -m reports.tableau_export
    ```
-   This writes 8 files to `tableau/`.
+   This writes 10 files to `tableau/`.
 2. Install **Tableau Desktop Public Edition** (free) from
    tableau.com/products/public/download, then sign in with your Tableau Public account
    (create one if you don't have it).
@@ -23,7 +23,9 @@ the Hyundai Ioniq 5 case study.
 
 | File | Rows | Use it for |
 |---|---|---|
-| `complaints_monthly.csv` | 391k | Trend line, top components, brand filter |
+| `complaints_monthly.csv` | 390k | Trend line and brand filter (full months only; the partial latest month is left out) |
+| `top_components.csv` | 10 | Ready-made top 10 components of the last 12 months (simpler than Sheet 2's filters) |
+| `precision_by_year.csv` | 28 | Ready-made precision lines: final method, two rules, and random alerts |
 | `alerts_current.csv` | 50 | Alerts table |
 | `alert_reasons.csv` | 150 | "Why flagged" bars (SHAP) |
 | `backtest_by_year.csv` | 42 | Precision by year vs random |
@@ -39,10 +41,10 @@ the Hyundai Ioniq 5 case study.
    the icon above the column → **Date**.
 3. Add each other file as its **own data source**: **Data → New Data Source → Text
    file**. Don't join them; each sheet uses one source.
-4. In `complaints_monthly`: drag **component** to the Filters shelf on each sheet that
+4. Tableau Public saves data as extracts: after connecting each file, choose **Extract** (top right of the Data Source page) before building sheets.
+5. In `complaints_monthly`: drag **component** to the Filters shelf on each sheet that
    uses it and leave out **EQUIPMENT**, **CHILD SEAT** and **TIRES** if you want vehicles only.
-5. **December 2026 is a partial month** (data pulled mid-December). On trend sheets,
-   filter `month` to **before 2026-12-01**.
+6. The partial latest month (December 2026) is already left out of `complaints_monthly.csv`.
 
 ## 2. Sheets (one per chart)
 
@@ -134,7 +136,7 @@ Create four small text sheets (one number each, big font):
 3. Send me the link and I'll add it to the README.
 
 ## Checks before you publish
-- Complaint trend ends at **Nov 2026** (December excluded).
+- Complaint trend ends at **Nov 2026**.
 - Alerts table shows **25 rows per list**; F-150 power train is list A rank 1.
 - Two-list precision averages **19%** vs a **4.1%** base rate.
 - Ioniq 5: rank **5** in March 2023, **1** in July and September 2023.

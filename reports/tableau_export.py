@@ -8,8 +8,10 @@ reports.case_study first.
 
 Files:
 - complaints_monthly.csv: one row per make, model, component and month with any
-  complaint or recall (series with 30+ complaints since 2010). A complaint that
-  names two components counts once for each.
+  complaint or recall (series with 30+ complaints since 2010), full months only.
+  A complaint that names two components counts once for each.
+- top_components.csv: the 10 components with most complaints in the last 12 months.
+- precision_by_year.csv: alert precision by year: final method, two rules, random.
 - alerts_current.csv: this month's 50 alerts with their top 3 reasons.
 - alert_reasons.csv: the same reasons in long form (one row per reason), for bars.
 - backtest_by_year.csv: precision and catch rates per test year and method.
@@ -77,7 +79,10 @@ def complaints_monthly() -> pd.DataFrame:
     columns = ["MAKE", "MODEL", "COMP", "MONTH", "COMPLAINTS", "CRASH", "FIRE"]
     columns += ["INJURED", "RECALLS", "inv_open"]
     p = pd.read_parquet(DATA / "processed" / "recall_panel.parquet", columns=columns)
-    p = p[(p["COMPLAINTS"] > 0) | (p["RECALLS"] > 0)]
+    # The latest month is only partly filed when the data is pulled: leave it out.
+    p = p[
+        (p["MONTH"] < p["MONTH"].max()) & ((p["COMPLAINTS"] > 0) | (p["RECALLS"] > 0))
+    ]
     out = pd.DataFrame(
         {
             "month": p["MONTH"].dt.date,
@@ -123,6 +128,7 @@ def alerts() -> tuple[pd.DataFrame, pd.DataFrame]:
                     "list": wide.loc[i, "list"],
                     "rank": wide.loc[i, "rank"],
                     "vehicle": wide.loc[i, "vehicle"],
+                    "why_flagged": wide.loc[i, "why_flagged"],
                     "risk_score": wide.loc[i, "risk_score"],
                     "reason_order": order,
                     "reason": r["text"],
@@ -176,6 +182,38 @@ def backtest() -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), pd.DataFrame(examples)
 
 
+def top_components(
+    monthly: pd.DataFrame, months: int = 12, top: int = 10
+) -> pd.DataFrame:
+    """Components with the most complaints in the last `months` full months."""
+    last = pd.to_datetime(monthly["month"]).max()
+    since = last - pd.DateOffset(months=months - 1)
+    recent = monthly[pd.to_datetime(monthly["month"]) >= since]
+    table = (
+        recent.groupby("component", as_index=False)[
+            ["complaints", "crash_complaints", "fire_complaints", "injury_complaints"]
+        ]
+        .sum()
+        .sort_values("complaints", ascending=False)
+        .head(top)
+    )
+    table["period"] = f"{since:%b %Y} to {last:%b %Y}"
+    return table
+
+
+def precision_lines(per_year: pd.DataFrame) -> pd.DataFrame:
+    """Precision by year for the final method, two rules, and random alerts."""
+    keep = ["Two lists (final)", "Rule: most complaints", "Rule: fastest growth"]
+    lines = per_year[per_year["method"].isin(keep)][
+        ["year", "method", "precision_at_50"]
+    ]
+    base = per_year.drop_duplicates("year")[["year", "base_rate"]]
+    base = base.rename(columns={"base_rate": "precision_at_50"}).assign(
+        method="Random alerts (base rate)"
+    )
+    return pd.concat([lines, base], ignore_index=True)
+
+
 def case_study() -> pd.DataFrame:
     result = _json("case_study_ioniq5.json")
     months = pd.DataFrame(result["months"])
@@ -185,6 +223,7 @@ def case_study() -> pd.DataFrame:
         result["first_alert"]: "First list B alert",
     }
     months["event"] = months["month"].map(events).fillna("")
+    months["month"] = months["month"] + "-01"  # a full date for Tableau
     months["list_b_cutoff"] = result["list_b_size"]
     return months.rename(columns={"complaints_last_3_months": "complaints_3mo"})
 
@@ -218,8 +257,11 @@ def main(out: Path = OUT) -> dict[str, int]:
     out.mkdir(exist_ok=True)
     wide, long = alerts()
     per_year, examples = backtest()
+    monthly = complaints_monthly()
     tables = {
-        "complaints_monthly": complaints_monthly(),
+        "complaints_monthly": monthly,
+        "top_components": top_components(monthly),
+        "precision_by_year": precision_lines(per_year),
         "alerts_current": wide,
         "alert_reasons": long,
         "backtest_by_year": per_year,

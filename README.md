@@ -15,7 +15,7 @@ It has four parts:
 3. **Agent and API:** a tool-using LLM agent that answers questions like *"What are this month's top new-problem alerts for Honda?"* from the data and models.
 4. **Dashboard:** a Streamlit app with this month's alerts, complaint history per vehicle, model results, a live classifier, and the agent with its tool calls shown.
 
-![This month's alerts in the dashboard](docs/dashboard_alerts.png)
+![Demo: this month's alerts with their reasons, the Ioniq 5 case study, and the agent answering with a tool call](docs/demo.gif)
 
 ```bash
 docker compose up --build    # API on :8000, dashboard on :8501
@@ -102,6 +102,8 @@ Notes:
 
 An alert needs at least 3 complaints in the last 3 months.
 
+**Why each alert.** Every alert comes with the top 3 reasons behind its score, from the LightGBM model's own SHAP values (`pred_contrib`), written with the actual numbers, for example *"27 past recalls · recalled 3 mo ago · 1,852 complaints in 12 mo"* (list A) or *"404 complaints in 12 mo · vehicles ~6.3 yrs old · 34 complaints in 3 mo"* (list B). The SHAP values add up exactly to each score, so the reasons describe the real model, not a separate explainer (`models/early_warning/explain.py`).
+
 **Backtest.** For each year from 2019 to 2025: train on everything whose 6-month label window ends before 1 January, then issue alerts month by month through that year. A recall counts as caught if its series was alerted in any of the 6 months before it.
 
 | Method | Precision@50 | Recalls caught | New-problem recalls caught | Median lead |
@@ -150,7 +152,7 @@ The evaluation found three real bugs, all fixed: the agent counted "the last 3 m
 ## 4. Dashboard
 
 `streamlit run dashboard/app.py`:
-- **This month's alerts:** both lists, with recent complaint texts for any alerted vehicle.
+- **This month's alerts:** both lists with the top 3 reasons for each alert; pick an alert to see its SHAP chart, key counts and recent complaint texts.
 - **Vehicle history:** monthly complaints for any make / model / component, with recalls and investigations marked. Pages can be linked directly, for example `?page=history&make=HYUNDAI&model=IONIQ 5&comp=ELECTRICAL SYSTEM`.
 - **Model results:** backtest table, precision by year, the Ioniq 5 case study, classifier comparison.
 - **Complaint classifier:** paste a complaint, get components with probabilities.
@@ -159,6 +161,10 @@ The evaluation found three real bugs, all fixed: the agent counted "the last 3 m
 ![Ioniq 5 electrical complaints, with the investigation (orange) and recalls (red)](docs/dashboard_history_ioniq5.png)
 
 ![Backtest results page](docs/dashboard_results.png)
+
+![This month's alerts with the top 3 reasons for each](docs/dashboard_alerts.png)
+
+**Tableau version:** `python -m reports.tableau_export` writes tidy CSV files to `tableau/`, and [docs/tableau_guide.md](docs/tableau_guide.md) walks through building the same story as a Tableau Public dashboard.
 
 The hosted version reads a small `demo_data/` folder (built with `python -m pipelines.demo`): exact complaint counts, complaint text from the last 12 months, and every result file. The 257 MB DistilBERT model runs in the local version only.
 
@@ -183,11 +189,12 @@ python -m models.classifier.run baseline --tag full
 python -m models.classifier.run distilbert --epochs 1 --tag full --val-size 30000 --eval-every 5000
 python -m models.early_warning.run_recall --tag final     # backtest, this month's alerts, saved models
 python -m reports.case_study                              # Ioniq 5 case study chart
+python -m reports.tableau_export                          # CSV files for Tableau (tableau/)
 
 python -m evals.build_questions && python -m evals.run_eval   # agent evaluation (needs GROQ_API_KEY in .env)
 streamlit run dashboard/app.py
 uvicorn api.main:app --reload
-pytest -q                                                 # 70 tests
+pytest -q                                                 # 74 tests
 ```
 
 Notebooks: `notebooks/01_data_exploration.ipynb` (what the data looks like and the problems that shaped the models) and `notebooks/02_results.ipynb` (every result in this README, with charts).
@@ -208,10 +215,10 @@ agent/                LLM agent loop and tools
 api/                  FastAPI service
 dashboard/            Streamlit app
 evals/                agent evaluation: 50 questions, answers and scoring
-reports/              case study (Ioniq 5)
+reports/              Ioniq 5 case study, Tableau export
 notebooks/            data exploration and results, with charts
 docs/                 images for this README
-tests/                70 tests (pytest), run in GitHub Actions with ruff
+tests/                74 tests (pytest), run in GitHub Actions with ruff
 ```
 
 ## Limitations

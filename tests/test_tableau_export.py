@@ -11,10 +11,10 @@ def test_export_writes_every_table(tmp_path, monkeypatch):
     (data / "processed").mkdir()
     pd.DataFrame(
         {
-            "MAKE": ["MK", "MK"], "MODEL": ["M1", "M1"], "COMP": ["ENGINE"] * 2,
-            "MONTH": pd.to_datetime(["2020-01-01", "2020-02-01"]),
-            "COMPLAINTS": [3, 0], "CRASH": [1, 0], "FIRE": [0, 0], "INJURED": [0, 0],
-            "RECALLS": [0, 0], "inv_open": [0, 0],
+            "MAKE": ["MK"] * 3, "MODEL": ["M1"] * 3, "COMP": ["ENGINE"] * 3,
+            "MONTH": pd.to_datetime(["2020-01-01", "2020-02-01", "2020-03-01"]),
+            "COMPLAINTS": [3, 0, 2], "CRASH": [1, 0, 0], "FIRE": [0, 0, 0],
+            "INJURED": [0, 0, 0], "RECALLS": [0, 0, 0], "inv_open": [0, 0, 0],
         }
     ).to_parquet(data / "processed" / "recall_panel.parquet")  # fmt: skip
     reason = {
@@ -89,7 +89,10 @@ def test_export_writes_every_table(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(te, "DATA", data)
     rows = te.main(tmp_path / "out")
-    assert rows["complaints_monthly"] == 1  # the empty month is dropped
+    # the empty month and the partial last month are dropped
+    assert rows["complaints_monthly"] == 1
+    assert rows["top_components"] == 1
+    assert rows["precision_by_year"] == 4  # 3 methods + random
     assert rows["alert_reasons"] == 1
     alerts = pd.read_csv(tmp_path / "out" / "alerts_current.csv")
     assert alerts.loc[0, "reason_1"] == "3 complaints in 3 mo"

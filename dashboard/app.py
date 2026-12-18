@@ -64,7 +64,7 @@ def page_alerts() -> None:
         "Each month the system flags the vehicle model/component series most likely "
         "to get a recall in the next 6 months. List A covers series with a recent "
         "recall (follow-up risk); list B covers series with no recall in 2 years "
-        "(possible new problems). Risk is the model's score; past recalls count since "
+        "(possible new problems) and names each vehicle at most once in 6 months. Risk is the model's score; past recalls count since "
         "2010; open probes are NHTSA defect investigations open now. Alerts are risk "
         "signals for review, not confirmed defects."
     )
@@ -216,6 +216,7 @@ def page_results() -> None:
         "rule_volume": "Rule: complaint volume",
         "rule_growth": "Rule: complaint growth",
         "two_list": "Two lists (final system)",
+        "two_list_before": "Two lists, before (complaints only, repeats allowed)",
         "two_list_rule_b": "Two lists, rule in list B",
     }
     summary.index = [labels.get(i, i) for i in summary.index]
@@ -269,7 +270,7 @@ def page_results() -> None:
 
     st.subheader("Case study: Hyundai Ioniq 5 loss of drive power")
     st.markdown(
-        "Using complaints alone, the new-problem model ranked the Ioniq 5 electrical system "
+        "Using complaints alone, a new-problem model ranked the Ioniq 5 electrical system "
         "**#5 of 1,196** quiet vehicles in **March 2023**: 3 months before NHTSA opened its "
         "investigation (PE23011, June 2023) and 12 months before the recall (24V-204, "
         "March 2024). Owners were already describing the defect: a bang from the rear, "

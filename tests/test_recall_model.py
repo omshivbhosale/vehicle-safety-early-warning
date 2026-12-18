@@ -349,3 +349,40 @@ def test_two_list_alerts_skip_series_without_recent_complaints():
     )
     alerts = two_list_alerts(scored, "a", "b", k=2)
     assert alerts["SID"].tolist() == [2]
+
+
+def test_new_problem_alerts_do_not_repeat_a_series_too_soon():
+    from models.early_warning.recall_model import new_problem_alerts
+
+    months = pd.date_range("2020-01-01", periods=4, freq="MS")
+    scored = pd.DataFrame(
+        [(s, m, 1 - s / 10) for m in months for s in (1, 2, 3)],
+        columns=["SID", "MONTH", "score"],
+    )
+    picked = new_problem_alerts(scored, "score", k=1, gap=2)
+    assert picked["SID"].tolist() == [1, 2, 3, 1]
+    assert new_problem_alerts(scored, "score", k=1, gap=0)["SID"].tolist() == [1] * 4
+
+    earlier = pd.DataFrame({"SID": [1], "MONTH": ["2019-12-01"]})
+    picked = new_problem_alerts(scored, "score", k=1, gap=2, history=earlier)
+    assert picked["SID"].tolist() == [2, 3, 1, 2]
+
+
+def test_peer_recalls_count_other_vehicles_only_and_never_the_future():
+    from models.early_warning.recall_model import add_peer_recalls
+
+    months = pd.date_range("2020-01-01", periods=14, freq="MS")
+    rows = [
+        (sid, "FORD", model, "ENGINE", m)
+        for sid, model in enumerate(("F-150", "EDGE"))
+        for m in months
+    ]
+    panel = pd.DataFrame(rows, columns=["SID", "MAKE", "MODEL", "COMP", "MONTH"])
+    recalled = (panel["MODEL"] == "EDGE") & (panel["MONTH"] == "2020-02-01")
+    panel["RECALLS"] = recalled.astype(float)
+    out = add_peer_recalls(panel)
+
+    f150 = out[out["MODEL"] == "F-150"]["peer_make_comp12"].tolist()
+    assert f150 == [0] + [1] * 12 + [0]  # from the recall month, for 12 months
+    assert (out[out["MODEL"] == "EDGE"]["peer_make_comp12"] == 0).all()  # not its own
+    assert (out["peer_model12"] == 0).all()

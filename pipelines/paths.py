@@ -27,6 +27,7 @@ def data_dir() -> Path:
 DATA_DIR = data_dir()
 RESULTS = DATA_DIR / "results"
 COMPLAINTS = DATA_DIR / "processed" / "complaints_clean.parquet"
+RECENT_NAME = "complaints_recent.parquet"  # written by pipelines.refresh
 PANEL = DATA_DIR / "processed" / "recall_panel.parquet"
 ALERTS = RESULTS / "current_alerts.json"
 CLASSIFIER = os.environ.get("VSEW_CLASSIFIER") or str(

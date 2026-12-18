@@ -14,9 +14,11 @@ import time
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 from models.early_warning.recall_model import (
     HORIZON,
+    KEY,
     METHODS,
     MIN_COMPLAINTS,
     attach_series_ids,
@@ -38,6 +40,7 @@ INVESTIGATIONS = ROOT / "data" / "raw" / "FLAT_INV.txt"
 PANEL = ROOT / "data" / "processed" / "recall_panel.parquet"
 RESULTS = ROOT / "data" / "results"
 CURRENT = RESULTS / "current_alerts.json"
+HISTORY = RESULTS / "alert_history.csv"
 MODELS = ROOT / "data" / "models" / "early_warning"
 
 COMPLAINT_COLUMNS = ["ODINO", "MAKE", "MODEL", "YEAR", "COMPONENT", "DATEA"]
@@ -53,7 +56,21 @@ METRICS = [
 ]
 
 
-def main() -> None:
+def monthly_counts(
+    path: Path = CLEAN, columns: list[str] | None = None, batch: int = 200_000
+) -> pd.DataFrame:
+    """complaint_months() over the whole file, read in batches to keep memory low.
+
+    Every column it returns is a count or a sum, so batches can simply be added up.
+    """
+    parts = [
+        complaint_months(chunk.to_pandas())
+        for chunk in pq.ParquetFile(path).iter_batches(batch, columns=columns)
+    ]
+    return pd.concat(parts).groupby(KEY + ["MONTH"], as_index=False).sum()
+
+
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--k", type=int, default=50, help="alerts per month")
     parser.add_argument("--horizon", type=int, default=HORIZON, help="months ahead")
@@ -63,15 +80,24 @@ def main() -> None:
     parser.add_argument(
         "--no-investigations", action="store_true", help="skip NHTSA investigations"
     )
+    parser.add_argument(
+        "--alerts-only",
+        action="store_true",
+        help="skip the backtest: only rebuild the panel and this month's alerts",
+    )
+    parser.add_argument(
+        "--end", type=pd.Timestamp, default=None, help="last month to use (YYYY-MM-01)"
+    )
     parser.add_argument("--tag", default=None, help="added to the result file name")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     start = time.time()
 
     columns = [c for c in COMPLAINT_COLUMNS if not (args.no_text and c == "CDESCR")]
-    complaints = pd.read_parquet(CLEAN, columns=columns)
-    monthly = complaint_months(complaints)
-    del complaints  # the complaint text takes a lot of memory
+    monthly = monthly_counts(CLEAN, columns)
     events = recall_events(load_recalls(RECALLS))
+    if args.end is not None:
+        monthly = monthly[monthly["MONTH"] <= args.end]
+        events = events[events["MONTH"] <= args.end]
     investigations = None
     if not args.no_investigations:
         if INVESTIGATIONS.exists():
@@ -83,6 +109,7 @@ def main() -> None:
         events,
         min_complaints=args.min_complaints,
         horizon=args.horizon,
+        end=args.end,
         investigations=investigations,
     )
     events = attach_series_ids(events, panel)
@@ -97,6 +124,10 @@ def main() -> None:
         "positive_rate": round(float(panel["LABEL"].mean()), 4),
     }
     print("panel:", info)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if args.alerts_only:
+        save_current_alerts(panel, k=args.k, horizon=args.horizon)
+        return
 
     result = backtest(panel, events, args.years, k=args.k, horizon=args.horizon)
     table = result["per_year"]
@@ -138,7 +169,6 @@ def main() -> None:
         "new_problem_examples": new_examples.astype(str).to_dict(orient="records"),
         "minutes": round((time.time() - start) / 60, 1),
     }
-    RESULTS.mkdir(parents=True, exist_ok=True)
     save_current_alerts(panel, k=args.k, horizon=args.horizon)
     name = "early_warning_recall" + (f"_{args.tag}" if args.tag else "")
     path = RESULTS / f"{name}.json"
@@ -148,9 +178,17 @@ def main() -> None:
 
 def save_current_alerts(panel: pd.DataFrame, k: int, horizon: int) -> None:
     """Train on all history, score the latest month, and save the alert lists."""
-    alerts = current_alerts(panel, k=k, horizon=horizon, save_dir=MODELS)
+    history = pd.read_csv(HISTORY) if HISTORY.exists() else None
+    issued = None if history is None else history[history["LIST"] == "B"]
+    alerts = current_alerts(
+        panel, k=k, horizon=horizon, save_dir=MODELS, history=issued
+    )
+    save_history(alerts, history)
+    since = alerts["MONTH"].max() - pd.DateOffset(months=12)
     text = pd.read_parquet(
-        CLEAN, columns=["MAKE", "MODEL", "COMPONENT", "DATEA", "CDESCR"]
+        CLEAN,
+        columns=["MAKE", "MODEL", "COMPONENT", "DATEA", "CDESCR"],
+        filters=[("DATEA", ">=", since.strftime("%Y%m%d"))],
     )
     examples = recent_complaints(text, alerts)
     month = alerts["MONTH"].max().date()
@@ -166,6 +204,16 @@ def save_current_alerts(panel: pd.DataFrame, k: int, horizon: int) -> None:
     CURRENT.write_text(json.dumps(out, indent=2, default=str))
     print("saved:", CURRENT)
     print("saved models:", MODELS)
+
+
+def save_history(alerts: pd.DataFrame, history: pd.DataFrame | None) -> None:
+    """Add this month's alerts to the list of every alert issued (a rerun replaces its month)."""
+    new = alerts[["MONTH", "LIST", "RANK", *KEY, "SCORE"]].round({"SCORE": 4})
+    new = new.assign(MONTH=new["MONTH"].dt.strftime("%Y-%m-%d"))
+    if history is not None:
+        new = pd.concat([history[~history["MONTH"].isin(new["MONTH"])], new])
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    new.to_csv(HISTORY, index=False)
 
 
 if __name__ == "__main__":

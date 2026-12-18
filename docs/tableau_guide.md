@@ -107,7 +107,7 @@ Create four small text sheets (one number each, big font):
 - `complaints_monthly`: `SUM(recalls)` → *7,538 recalls matched to those series*.
 - `backtest_by_year`: calculated field
   `AVG(IF [final_method] THEN [precision_at_50] END) / AVG([base_rate])`
-  → *4.6x better than random*.
+  → *5x better than random*.
 - `alerts_current`: `COUNT(vehicle)` → *50 alerts this month*.
 
 ## 3. Dashboard

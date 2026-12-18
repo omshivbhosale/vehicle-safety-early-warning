@@ -135,6 +135,14 @@ def _match_component(asked: str, known: list[str]) -> str | None:
     return partial[0] if len(partial) == 1 else None
 
 
+def _files(path: Path) -> str:
+    """The complaints file, plus the newer complaints the monthly refresh keeps next to it."""
+    recent = Path(path).with_name(paths.RECENT_NAME)
+    return str(
+        Path(path).with_name("complaints_*.parquet") if recent.exists() else path
+    )
+
+
 def count_complaints(
     make: str,
     model: str | None = None,
@@ -144,7 +152,7 @@ def count_complaints(
 ) -> int:
     """Count complaints matching the filters."""
     sql = "SELECT COUNT(*) FROM read_parquet(?) WHERE MAKE = ?"
-    params: list = [str(path), normalize_make(make) or make.strip().upper()]
+    params: list = [_files(path), normalize_make(make) or make.strip().upper()]
     if model:
         sql += " AND MODEL = ?"
         params.append(model.strip().upper())
@@ -164,7 +172,7 @@ def search_complaints(
     rows = duckdb.execute(
         "SELECT MAKE, MODEL, YEAR, COMPONENT, CAST(FAILDATE_DT AS VARCHAR), CDESCR "
         "FROM read_parquet(?) WHERE CDESCR ILIKE ? LIMIT ?",
-        [str(path), f"%{text}%", limit],
+        [_files(path), f"%{text}%", limit],
     ).fetchall()
     return [
         {

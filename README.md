@@ -1,6 +1,7 @@
 # Vehicle Safety Early-Warning
 
 [![CI](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/ci.yml)
+[![Monthly refresh](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/refresh.yml/badge.svg)](https://github.com/omshivbhosale/vehicle-safety-early-warning/actions/workflows/refresh.yml)
 
 **Spotting vehicle safety defects in NHTSA complaint data months before a recall.**
 
@@ -28,8 +29,8 @@ docker compose up --build    # API on :8000, dashboard on :8501
 | | Result |
 |---|---|
 | Complaint classifier (DistilBERT, 1.13M training complaints) | **micro-F1 0.73** vs 0.69 for TF-IDF + logistic regression; the correct component is in the **top 3 for 96.6%** of complaints |
-| Early warning, 7 yearly backtests (2019 to 2025), 50 alerts a month | **Precision 0.19**, about **4.6x the base rate** (0.04); flagged recalls a median of **5.1 months** before NHTSA received the recall report |
-| Biggest lesson | A single model mostly predicted *follow-up* recalls (2.2% of new problems caught). Splitting alerts into two lists with a complaints-only specialist for new problems catches **about 2.6x more new defects** (5.7% vs 2.2%) |
+| Early warning, 7 yearly backtests (2019 to 2025), 50 alerts a month | **Precision 0.21**, about **5x the base rate** (0.04); flagged recalls a median of **4.4 months** before NHTSA received the recall report |
+| **New defects caught** (no recall on that vehicle part in 2 years) | **14.9%**, up from 6.0%, after adding recalls on sister vehicles and flagging each vehicle at most once in six months. Both choices were made on 2015 to 2018 and scored once on 2019 to 2025 |
 | LLM agent with 5 tools | **47 / 50** on a held-out question set, including **5 / 5** on refusing to invent numbers for vehicles not in the data |
 
 All numbers are measured on data the models never saw during training, split by time (see [How it was evaluated](#how-it-was-evaluated)).
@@ -40,11 +41,13 @@ All numbers are measured on data the models never saw during training, split by 
 
 In March 2024 Hyundai recalled the Ioniq 5 and related EVs (**24V-204**): the Integrated Charging Control Unit (ICCU) can stop charging the 12-volt battery, and the car loses drive power. NHTSA had opened an investigation into the same problem (**PE23011**) on 8 June 2023.
 
-Retrained for the 2023 backtest year on data before July 2022, the new-problem model, using **complaints and complaint text only** (no investigations, no recall history), put the Ioniq 5 electrical system at **#5 of 1,196** quiet vehicles in **March 2023**. That was inside the 25 monthly alerts, **3 months before NHTSA opened its investigation and 12 months before the recall**. It stayed on the list every month through September 2023. Complaints filed in February and March 2023 already described the defect: a bang from the rear and sudden loss of power, a "low battery" warning while the main battery was full, and charging that kept stopping.
+Retrained for the 2023 backtest year on data before July 2022, a new-problem model using **complaints and complaint text only** (no investigations, no recall history), put the Ioniq 5 electrical system at **#5 of 1,196** quiet vehicles in **March 2023**. That was inside the 25 monthly alerts, **3 months before NHTSA opened its investigation and 12 months before the recall**. It stayed on the list every month through September 2023. Complaints filed in February and March 2023 already described the defect: a bang from the rear and sudden loss of power, a "low battery" warning while the main battery was full, and charging that kept stopping.
 
 Reproduce: `python -m reports.case_study`.
 
 **Checking my own best example.** The first version of the model also flagged the Ioniq early, but partly for the wrong reason. Investigations are matched to vehicles by top-level component, so an unrelated January 2023 probe into EV pedestrian alert sounds counted as an open investigation on the Ioniq's whole electrical system. I removed investigation features from the new-problem list. The backtest barely moved (precision 0.194 to 0.190, new problems caught 5.6% to 5.7%) and the median lead time improved from 4.6 to 5.1 months. Several other "caught" recalls in the backtest turned out to be coincidences, with the alert and the recall about different problems, so they are not shown as examples.
+
+The chart and ranks above use complaints only. The current new-problem list, which also sees recalls on other vehicles, first flags the Ioniq 5 electrical system in February 2023 and ranks it in the top 4 every month from March to October.
 
 ---
 
@@ -98,7 +101,7 @@ Notes:
 
 **Two alert lists.** Each month 50 alerts are issued:
 - **List A, follow-up risk (25):** series with a recall in the last 2 years, ranked by the full model.
-- **List B, possible new problems (25):** series with no recall in 2 years, ranked by a specialist model trained only on such series, using complaint features only (no recall history, no investigations).
+- **List B, possible new problems (25):** series with no recall in 2 years, ranked by a specialist model trained only on such series. It sees complaint features and **recalls on other vehicles** in the last 12 months (same make and component, same model, same make, same component), but not investigations. A series is flagged **at most once in 6 months**, so each month's slots go to vehicles a reviewer has not just looked at.
 
 An alert needs at least 3 complaints in the last 3 months.
 
@@ -110,17 +113,36 @@ An alert needs at least 3 complaints in the last 3 months.
 |---|---|---|---|---|
 | Rule: most complaints | 0.166 | 5.7% | 3.4% | 6.0 months |
 | Rule: fastest complaint growth | 0.139 | 8.6% | 5.2% | 4.6 months |
-| One model, all features | **0.260** | **11.6%** | 2.2% | 5.6 months |
-| **Two lists (final system)** | 0.190 | 9.7% | **5.7%** | 5.1 months |
+| One model, all features | **0.257** | 11.1% | 2.1% | 5.7 months |
+| Two lists, before | 0.195 | 10.3% | 6.0% | 5.1 months |
+| **Two lists (final system)** | 0.206 | **15.1%** | **14.9%** | 4.4 months |
 
 Base rate (random alerts): 0.041. A "new problem" is a recall on a series with no recall in the previous 24 months (4,131 of 7,745 recall events).
 
 A recall counts as caught when its series was alerted, even if the complaints were about a different problem than the recall, so the catch rates are an upper bound. The [case study](#case-study-hyundai-ioniq-5-loss-of-drive-power) checks one catch in detail.
 
+### The experiment that moved new-defect detection
+
+Catching only 6% of new problems was the weakest result, so I tested two ideas. I compared them on 2015 to 2018, fixed the choice, then scored 2019 to 2025 once.
+
+| List B design | New problems caught, 2015–2018 (used to choose) | New problems caught, 2019–2025 (test) | Overall precision (test) |
+|---|---|---|---|
+| Before: complaints only, same vehicle can repeat every month | 6.8% | 6.0% | 0.195 |
+| + recalls on sister vehicles | 7.6% | 8.2% | 0.233 |
+| + each vehicle at most once in 6 months | 11.2% | 10.1% | 0.185 |
+| **Both (final)** | **13.3%** | **14.9%** | 0.206 |
+
+- **It improved in all seven test years** (255 of 1,738 new problems caught, up from 103).
+- **Why repeats mattered:** the old list named about 115 different vehicle parts a year for its 300 slots. The new one names about 236.
+- **What it costs:** the warning is shorter (median 4.4 months instead of 5.1), and adding sister recalls without the no-repeat rule would be more precise (0.233) but catch far fewer new problems.
+- **What it does not show:** part of the gain is knowing which components and makes are being recalled a lot at the moment, not seeing the defect itself in complaints.
+
+Reproduce: `python -m models.early_warning.run_recall --tag final` (the `two_list_before` row is the earlier design).
+
 ### What I learned
 1. **Averages hid the real behaviour.** The single model had the best overall precision, but its top features were *months since the last recall* and *number of previous recalls*. It was mostly predicting follow-up recalls and caught only 1 to 2% of new problems. Splitting the results by new and follow-up recalls exposed this, and the two-list design fixed it, at the cost of some overall precision.
-2. **New defects are hard to see in complaints.** Even the specialist list catches about 6% of new-problem recalls. Many recalls come from manufacturers' own testing, with no rise in complaints first; no complaint-based model can see those.
-3. **Each extra signal added less.** Text signals and investigations each improved precision by less than a point; the bigger gains came from fixing the evaluation and the alert design.
+2. **New defects are hard to see in complaints.** Even the improved list misses about 85% of new-problem recalls. Many recalls come from manufacturers' own testing, with no rise in complaints first; no complaint-based model can see those.
+3. **Alert design mattered as much as features.** Text signals and investigations each improved precision by less than a point. Not repeating the same vehicle every month did far more for new problems.
 4. **Audit the examples, not just the metrics.** Tracing my best example back to the raw data found an investigation feature matching the wrong problem; the metrics alone never showed it.
 5. **Results vary by year**, from 0.09 precision in 2020 (COVID disruption) to 0.27 in 2025.
 
@@ -138,6 +160,8 @@ A tool-using agent (Groq-hosted LLM) answers questions with five tools: complain
 | No data: questions about a make that does not exist | 5 / 5 |
 | Classify a complaint (via the DistilBERT tool) | 7 / 10 |
 | **Total** | **47 / 50** |
+
+Measured on the December 2026 alerts of the earlier list B design.
 
 The evaluation found three real bugs, all fixed: the agent counted "the last 3 months" by failure date instead of filing date; a component typed as "Powertrain" did not match "POWER TRAIN"; and "F-250" did not find NHTSA's "F-250 SD" (names now match loosely, and the tool reports which model it used). The three misses are the classifier's own errors, such as an instrument-cluster complaint NHTSA filed under fuel system that the model called electrical.
 
@@ -164,6 +188,8 @@ The evaluation found three real bugs, all fixed: the agent counted "the last 3 m
 
 ![This month's alerts with the top 3 reasons for each](docs/dashboard_alerts.png)
 
+**Monthly refresh.** On the 4th of each month a [GitHub Action](.github/workflows/refresh.yml) downloads NHTSA's latest files, retrains both alert models, scores the month that just ended and updates the hosted dashboard. It stops without publishing if the alerts look wrong (wrong month, or not 25 in each list). Every alert ever issued is kept in [`demo_data/results/alert_history.csv`](demo_data/results/alert_history.csv), so the live alerts can be checked against later recalls.
+
 **Tableau version:** `python -m reports.tableau_export` writes tidy CSV files to `tableau/`, and [docs/tableau_guide.md](docs/tableau_guide.md) walks through building the same story as a Tableau Public dashboard.
 
 The hosted version reads a small `demo_data/` folder (built with `python -m pipelines.demo`): exact complaint counts, complaint text from the last 12 months, and every result file. The 257 MB DistilBERT model runs in the local version only.
@@ -188,13 +214,14 @@ python -m pipelines.build                                 # raw complaints -> da
 python -m models.classifier.run baseline --tag full
 python -m models.classifier.run distilbert --epochs 1 --tag full --val-size 30000 --eval-every 5000
 python -m models.early_warning.run_recall --tag final     # backtest, this month's alerts, saved models
+python -m pipelines.refresh                               # monthly refresh: new data, new alerts, demo_data/
 python -m reports.case_study                              # Ioniq 5 case study chart
 python -m reports.tableau_export                          # CSV files for Tableau (tableau/)
 
 python -m evals.build_questions && python -m evals.run_eval   # agent evaluation (needs GROQ_API_KEY in .env)
 streamlit run dashboard/app.py
 uvicorn api.main:app --reload
-pytest -q                                                 # 74 tests
+pytest -q                                                 # 82 tests
 ```
 
 Notebooks: `notebooks/01_data_exploration.ipynb` (what the data looks like and the problems that shaped the models) and `notebooks/02_results.ipynb` (every result in this README, with charts).
@@ -218,14 +245,19 @@ evals/                agent evaluation: 50 questions, answers and scoring
 reports/              Ioniq 5 case study, Tableau export
 notebooks/            data exploration and results, with charts
 docs/                 images for this README
-tests/                74 tests (pytest), run in GitHub Actions with ruff
+tests/                82 tests (pytest), run in GitHub Actions with ruff
 ```
 
 ## Limitations
 - Matching is by make, model and component name; model years are not used, and naming differs a little between NHTSA files.
 - Many recalls start from manufacturers' own testing with no complaint signal; the system cannot anticipate those.
+- Only series with at least 30 complaints in total are tracked, counted over the whole period, so very new or rare problems are outside the backtest.
 - Complaint volume depends on how many vehicles are on the road, which the data does not include.
 - Alerts are statistical risk signals for prioritising review, not findings of a defect.
 
 ## Data
 Public data from NHTSA's Office of Defects Investigation: consumer complaints, recalls and defect investigations.
+
+## License
+
+The code is under the [MIT License](LICENSE).

@@ -1,0 +1,44 @@
+name: monthly refresh
+
+# Early each month: download NHTSA's latest complaints, recalls and investigations, retrain the
+# two alert models, and update the hosted dashboard with the alerts for the month that just ended.
+on:
+  schedule:
+    - cron: "17 9 4 * *"
+    - cron: "17 9 9 * *" # second try, in case the month was not complete on the 4th
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: monthly-refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pandas pyarrow duckdb requests scikit-learn lightgbm pytest
+
+      - name: Download, retrain and score
+        run: python -m pipelines.refresh
+
+      - name: Check the refreshed data
+        run: python -m pytest -q tests/test_refresh.py
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo_data
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Monthly refresh: alerts for $(python -c 'import json; print(json.load(open("demo_data/results/current_alerts.json"))["month"][:7])')"
+          git pull --rebase
+          git push

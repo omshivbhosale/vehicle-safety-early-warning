@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from pipelines.demo import PANEL_COLUMNS, RESULT_FILES, build
+from pipelines.demo import HISTORY, PANEL_COLUMNS, RESULT_FILES, build
 
 
 def test_demo_keeps_counts_and_only_recent_text(tmp_path):
@@ -15,6 +15,7 @@ def test_demo_keeps_counts_and_only_recent_text(tmp_path):
                 {"name": name, "best_checkpoint": "/Users/someone/x/checkpoint-5"}
             )
         )
+    (source / "results" / HISTORY).write_text("MONTH,LIST\n")
     panel = pd.DataFrame({c: [1] for c in PANEL_COLUMNS} | {"EXTRA": [1]})
     panel.to_parquet(source / "processed" / "recall_panel.parquet")
     complaints = pd.DataFrame(

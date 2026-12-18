@@ -46,13 +46,23 @@ RECALL_FEATURES = ["prior_recalls", "months_since_recall"]
 # From NHTSA defect investigations: only what was public at the time
 # (when an investigation opened and whether it was still open), never its outcome.
 INV_FEATURES = ["inv_open", "inv_opened6", "months_since_inv", "make_comp_inv_open"]
+# Recalls in the last 12 months on OTHER series that share the make and component,
+# the model, the make, or the component. Sister vehicles often share the faulty part.
+# Used by list B only. They say nothing about the series' own recall history.
+PEER_FEATURES = [
+    "peer_make_comp12",
+    "peer_model12",
+    "peer_make12",
+    "peer_comp12",
+]
+PEER_KEYS = [["MAKE", "COMP"], ["MAKE", "MODEL"], ["MAKE"], ["COMP"]]
 
 
 def complaint_features(features: list[str]) -> list[str]:
     """Features built from complaints alone: no recall history, no investigations.
 
-    Used by the complaints-only model and by list B (new problems). Investigations
-    are left out because they are matched to series by top-level component only, so
+    Used by the complaints-only model and, with PEER_FEATURES added, by list B (new
+    problems). Investigations are left out because they are matched to series by top-level component only, so
     an unrelated probe (for example EV pedestrian alert sounds) can count as an open
     investigation on a vehicle's whole electrical system.
     """
@@ -85,6 +95,7 @@ METHODS = [
     "rule_volume",
     "rule_growth",
     "two_list",
+    "two_list_before",
     "two_list_rule_b",
 ]
 # Share of the monthly alerts reserved for "quiet" series (no recall in the gap).
@@ -92,6 +103,10 @@ NEW_SHARE = 0.5
 # An alert needs at least this many complaints in the last 3 months, so a series is
 # never flagged on recall history alone (nothing new for an investigator to read).
 MIN_RECENT_COMPLAINTS = 3
+# List B flags a series once, then not again for this many months, so every month's
+# slots go to vehicles a reviewer has not just looked at. An alert counts for the
+# next HORIZON months, so repeating it sooner would only use up a slot.
+REPEAT_GAP = HORIZON - 1
 
 
 def _month(dates: pd.Series) -> pd.Series:
@@ -345,7 +360,51 @@ def build_panel(
     panel["LABEL"] = (future > 0).astype(float).where(future.notna())
     unknown = panel["MONTH"] > end - pd.DateOffset(months=horizon)
     panel.loc[unknown, "LABEL"] = np.nan
+    panel = add_peer_recalls(panel)
     return panel.sort_values(["SID", "MONTH"]).reset_index(drop=True)
+
+
+def add_peer_recalls(panel: pd.DataFrame) -> pd.DataFrame:
+    """Add PEER_FEATURES: recalls on other series in the last 12 months.
+
+    Counts recalls received up to the end of each month, minus the series' own.
+    """
+    panel = panel.copy()
+    total = panel.groupby("SID")["RECALLS"].cumsum()
+    own = total - total.groupby(panel["SID"]).shift(12).fillna(0)
+    for name, keys in zip(PEER_FEATURES, PEER_KEYS):
+        wide = panel.groupby(keys + ["MONTH"])["RECALLS"].sum().unstack(fill_value=0)
+        last12 = wide.T.rolling(12, min_periods=1).sum().T.stack().rename(name)
+        panel = panel.merge(last12.reset_index(), on=keys + ["MONTH"], how="left")
+        panel[name] = panel[name].to_numpy() - own.to_numpy()
+    return panel
+
+
+def new_problem_alerts(
+    scored: pd.DataFrame,
+    score: str,
+    k: int,
+    gap: int = REPEAT_GAP,
+    history: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """The k highest-scored series each month that were not alerted in the last `gap` months.
+
+    history: earlier alerts (SID, MONTH) to count as already reviewed.
+    """
+    last: dict[int, pd.Period] = {}
+    if history is not None:
+        for sid, month in zip(history["SID"], history["MONTH"]):
+            period = pd.Timestamp(month).to_period("M")
+            last[sid] = max(period, last.get(sid, period))
+    picked = []
+    ranked = scored.sort_values(["MONTH", score], ascending=[True, False])
+    for month, rows in ranked.groupby("MONTH", sort=True):
+        now = month.to_period("M")
+        fresh = [s not in last or (now - last[s]).n > gap for s in rows["SID"]]
+        chosen = rows[fresh].head(k)
+        last.update({sid: now for sid in chosen["SID"]})
+        picked.append(chosen)
+    return pd.concat(picked) if picked else ranked
 
 
 def top_k_alerts(scored: pd.DataFrame, score: str, k: int) -> pd.DataFrame:
@@ -440,12 +499,18 @@ def is_quiet(panel: pd.DataFrame) -> pd.Series:
 
 
 def two_list_alerts(
-    scored: pd.DataFrame, follow_up_score: str, new_score: str, k: int
+    scored: pd.DataFrame,
+    follow_up_score: str,
+    new_score: str,
+    k: int,
+    gap: int = REPEAT_GAP,
+    history: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Split the k monthly alerts into two lists.
 
     List A (follow-up risk): series with a recent recall, ranked by follow_up_score.
-    List B (new problems): quiet series, ranked by new_score.
+    List B (new problems): quiet series, ranked by new_score, each flagged at most
+    once in gap + 1 months (see new_problem_alerts).
     Series with fewer than MIN_RECENT_COMPLAINTS complaints in the last 3 months
     are not alerted.
     """
@@ -453,7 +518,8 @@ def two_list_alerts(
     scored = scored[scored["c3"] >= MIN_RECENT_COMPLAINTS]
     quiet = is_quiet(scored)
     list_a = top_k_alerts(scored[~quiet], follow_up_score, k - k_new).assign(LIST="A")
-    list_b = top_k_alerts(scored[quiet], new_score, k_new).assign(LIST="B")
+    list_b = new_problem_alerts(scored[quiet], new_score, k_new, gap, history)
+    list_b = list_b.assign(LIST="B")
     return pd.concat([list_a, list_b], ignore_index=True)
 
 
@@ -497,7 +563,10 @@ def backtest(
     - rule_volume, rule_growth: simple rules;
     - two_list: list A from `model` for recently recalled series, list B from a
       specialist model trained only on quiet series (no recall in the gap), using
-      complaint features only (see complaint_features);
+      complaint features and recalls on sister vehicles (PEER_FEATURES), each
+      series flagged at most once in 6 months;
+    - two_list_before: the earlier list B, with complaint features only and the same
+      series allowed every month;
     - two_list_rule_b: like two_list, but list B uses the growth rule, to show
       what the specialist model adds.
     events must have SID and MONTH (use attach_series_ids).
@@ -505,11 +574,12 @@ def backtest(
     candidates = FEATURES + TEXT_FEATURES + INV_FEATURES
     features = [f for f in candidates if f in panel.columns]
     complaint_only = complaint_features(features)
+    list_b_features = complaint_only + PEER_FEATURES
     per_year = []
     out_of_sample = []
     kept_alerts = []
     importance = pd.Series(0.0, index=features)
-    importance_new = pd.Series(0.0, index=complaint_only)
+    importance_new = pd.Series(0.0, index=list_b_features)
     for year in years:
         start = pd.Timestamp(f"{year}-01-01")
         stop = start + pd.DateOffset(months=12)
@@ -528,15 +598,17 @@ def backtest(
         only = simple.predict_proba(scored[complaint_only])[:, 1]
         scored["model_complaints_only"] = only
         quiet_train = train[is_quiet(train)]
-        specialist = _lgbm(seed).fit(quiet_train[complaint_only], quiet_train["LABEL"])
-        scored["model_new"] = specialist.predict_proba(scored[complaint_only])[:, 1]
+        specialist = _lgbm(seed).fit(quiet_train[list_b_features], quiet_train["LABEL"])
+        scored["model_new"] = specialist.predict_proba(scored[list_b_features])[:, 1]
+        before = _lgbm(seed).fit(quiet_train[complaint_only], quiet_train["LABEL"])
+        scored["before"] = before.predict_proba(scored[complaint_only])[:, 1]
         for name, values in rule_scores(scored).items():
             scored[name] = values
         importance += pd.Series(
             model.booster_.feature_importance("gain"), index=features
         )
         gain_new = specialist.booster_.feature_importance("gain")
-        importance_new += pd.Series(gain_new, index=complaint_only)
+        importance_new += pd.Series(gain_new, index=list_b_features)
         in_year = scored["MONTH"] < stop
         out_of_sample.append(
             scored.loc[in_year, ["SID", "MONTH", "model", "model_new"]]
@@ -544,6 +616,7 @@ def backtest(
 
         lists = {
             "two_list": two_list_alerts(scored, "model", "model_new", k),
+            "two_list_before": two_list_alerts(scored, "model", "before", k, gap=0),
             "two_list_rule_b": two_list_alerts(scored, "model", "rule_growth", k),
         }
         two = lists["two_list"]
@@ -643,6 +716,7 @@ ALERT_COLUMNS = [
     "months_since_recall",
     "inv_open",
     "make_comp_inv_open",
+    *PEER_FEATURES,
     "kw_fire3",
     "kw_stall3",
     "kw_no_deploy3",
@@ -654,7 +728,7 @@ def save_models(
     model,
     features: list[str],
     specialist,
-    complaint_only: list[str],
+    list_b_features: list[str],
     train: pd.DataFrame,
 ) -> None:
     """Save the list A and list B models (LightGBM text format) and a small manifest."""
@@ -664,7 +738,7 @@ def save_models(
     specialist.booster_.save_model(str(save_dir / "list_b_model.txt"))
     manifest = {
         "list_a_features": features,
-        "list_b_features": complaint_only,
+        "list_b_features": list_b_features,
         "trained_through": str(train["MONTH"].max().date()),
         "training_rows": len(train),
         "horizon_months": HORIZON,
@@ -679,8 +753,13 @@ def current_alerts(
     horizon: int = HORIZON,
     seed: int = 42,
     save_dir: Path | None = None,
+    history: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Train on all labelled history and score the latest month: this month's alerts.
+
+    history: list B alerts already issued in earlier months (MAKE, MODEL, COMP, MONTH),
+    so a series is not flagged again too soon. Without it, the months the model was
+    not trained on are scored in order to work out what would have been flagged.
 
     Returns the two alert lists (A: follow-up risk, B: new problems) with each
     series' score, rank within its list, the main signals behind it, and the top 3
@@ -689,19 +768,29 @@ def current_alerts(
     """
     candidates = FEATURES + TEXT_FEATURES + INV_FEATURES
     features = [f for f in candidates if f in panel.columns]
-    complaint_only = complaint_features(features)
+    list_b_features = complaint_features(features) + PEER_FEATURES
     train = panel[panel["LABEL"].notna()]
-    latest = panel[panel["MONTH"] == panel["MONTH"].max()].copy()
+    month = panel["MONTH"].max()
+    latest = panel[panel["MONTH"] == month].copy()
 
     model = _lgbm(seed).fit(train[features], train["LABEL"])
     quiet_train = train[is_quiet(train)]
-    specialist = _lgbm(seed).fit(quiet_train[complaint_only], quiet_train["LABEL"])
+    specialist = _lgbm(seed).fit(quiet_train[list_b_features], quiet_train["LABEL"])
     latest["model"] = model.predict_proba(latest[features])[:, 1]
-    latest["model_new"] = specialist.predict_proba(latest[complaint_only])[:, 1]
+    latest["model_new"] = specialist.predict_proba(latest[list_b_features])[:, 1]
     if save_dir is not None:
-        save_models(save_dir, model, features, specialist, complaint_only, train)
+        save_models(save_dir, model, features, specialist, list_b_features, train)
 
-    alerts = two_list_alerts(latest, "model", "model_new", k)
+    if history is None:
+        past = panel[panel["LABEL"].isna() & (panel["MONTH"] < month)].copy()
+        past = past[is_quiet(past) & (past["c3"] >= MIN_RECENT_COMPLAINTS)]
+        if len(past):
+            past["s"] = specialist.predict_proba(past[list_b_features])[:, 1]
+            history = new_problem_alerts(past, "s", round(k * NEW_SHARE))
+    else:
+        ids = panel[KEY + ["SID"]].drop_duplicates()
+        history = history[pd.to_datetime(history["MONTH"]) < month].merge(ids, on=KEY)
+    alerts = two_list_alerts(latest, "model", "model_new", k, history=history)
     alerts["SCORE"] = alerts["model"].where(alerts["LIST"] == "A", alerts["model_new"])
     alerts["RANK"] = alerts.groupby("LIST")["SCORE"].rank(ascending=False).astype(int)
     shown = [c for c in ALERT_COLUMNS if c in alerts.columns]
@@ -711,7 +800,7 @@ def current_alerts(
         alerts,
         latest,
         (model.booster_, features),
-        (specialist.booster_, complaint_only),
+        (specialist.booster_, list_b_features),
     )
 
 

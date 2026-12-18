@@ -82,6 +82,18 @@ REASON_TEXT = {
     "make_comp_inv_open": lambda v, r: (
         f"{_plural(v, 'open probe', 'open probes')} into {r['MAKE']} {r['COMP'].lower()}"
     ),
+    "peer_make_comp12": lambda v, r: (
+        f"{_plural(v, 'recall', 'recalls')} on other {r['MAKE']} {r['COMP'].lower()} (12 mo)"
+    ),
+    "peer_model12": lambda v, r: (
+        f"{_plural(v, 'recall', 'recalls')} on other {r['MODEL']} parts (12 mo)"
+    ),
+    "peer_make12": lambda v, r: (
+        f"{_plural(v, 'recall', 'recalls')} on other {r['MAKE']} vehicles and parts (12 mo)"
+    ),
+    "peer_comp12": lambda v, r: (
+        f"{_plural(v, 'recall', 'recalls')} for {r['COMP'].lower()}, all makes (12 mo)"
+    ),
 }
 
 
@@ -108,7 +120,7 @@ def explain(
     reasons = []
     for i, row in enumerate(rows.to_dict(orient="records")):
         order = np.argsort(-contrib[i])
-        picked = [j for j in order[:top] if contrib[i, j] > 0]
+        picked = [j for j in order[:top] if contrib[i, j] >= 0.0005]
         reasons.append(
             [
                 {

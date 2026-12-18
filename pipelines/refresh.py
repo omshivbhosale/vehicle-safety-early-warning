@@ -36,7 +36,12 @@ def download(raw: Path) -> None:
         with requests.get(url, stream=True, timeout=120) as response:
             response.raise_for_status()
             with open(raw / name, "wb") as f:
-                shutil.copyfileobj(response.raw, f)
+                f.writelines(response.iter_content(1 << 20))
+        if not zipfile.is_zipfile(raw / name):
+            size = (raw / name).stat().st_size
+            with open(raw / name, "rb") as f:
+                start = f.read(200)
+            raise SystemExit(f"{url}: not a zip file ({size:,} bytes): {start!r}")
         with zipfile.ZipFile(raw / name) as z:
             for member in z.namelist():
                 (raw / Path(member).name).write_bytes(b"")
